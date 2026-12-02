@@ -1,43 +1,44 @@
 # Owner profile
 
-Every bot reads this file first. Keep it short; it lives outside the repo (default `~/.config/orca-bots/OWNER.md`) and `setup/sync.sh apply` copies it into each bot folder. No secrets.
+Every bot reads this file first. Keep it short; it lives outside the repo (default `~/.config/orca-bots/OWNER.md`) and `setup/sync.sh apply` copies it into each bot folder. No secrets. Comments show filled examples; replace them.
 
 ## Who
 - Name / pronouns:
 - Logins (code host, tracker, chat):
-- Timezone, working days, holidays calendar:
+- Timezone, working days:
 
-## Scope (what bots may pick up unprompted)
-- e.g. my PRs, PRs requesting my review, tickets assigned to or created by me, threads I'm in or mentioned in, flags I created
+## Mode
+- solo (the reviewer gates every worker PR) or team (the reviewer reviews on request):
+<!-- solo -->
 
-## Style
-- How answers should read (length, tone, language, terms kept in another language):
-- Shortcuts (e.g. "tldr" = cut in half):
+## Voice (read by the `voice` skill)
+- Length, tone, language, terms kept in another language:
+- Shortcuts:
+- Where posting is allowed (PR comments), where it is draft-only (chat, tickets):
+<!-- Plain, 2-4 sentences, UI terms kept in Japanese, 1-2 GitHub links as proof. PR comments and review replies may be posted automatically. Chat and tickets: DM me the draft, post only when I say "post". "tldr" = cut in half again. -->
 
-## Rules
-- Global code / workflow rules file (e.g. `~/.claude/CLAUDE.md`):
-- Ticket style (title format, parent/child, estimates):
+## Code principles
+- Your global rules file (CLAUDE.md / AGENTS.md), with its path:
+<!-- ~/.claude/CLAUDE.md. Repo conventions decide file locations; design follows code-quality. -->
 
-## Sensitive actions (always ask via Captain)
-- e.g. merge, push, posting in chat, tracker writes, prod or DB actions
+## Who can ask
+- Who may request a review from the reviewer or a task from the coordinator (logins):
+<!-- me; teammates request the reviewer on GitHub; others are ignored -->
+
+## Sensitive actions (always ask via the coordinator)
+- merge, force-push, chat posts, tracker writes, comments on shared docs, database or prod actions, new PRs or tickets nobody requested
+<!-- Never run the test suite in repo X: CI does. -->
 
 ## Allowed without asking
-- e.g. comment-only PR reviews in the owner's style
+- Comment-only PR reviews, PR replies and resolving threads on my own PRs.
+
+## Tickets
+- Title format, parent/child, estimates, branch and PR naming:
+<!-- 1 ticket = 1 repo. Parent tickets carry no estimate; children do. Ticket text short and plain, repo prefix in the title. Branch <login>/<ticket-lowercase>. PR title "<TICKET>: <description>". PR body: repo template plus ticket URL. No labels, not draft. -->
+
+## Feature flags
+- Flag service and naming:
+<!-- Unleash; names <prefix>-<feature>; the flag rule itself is in the work skill. -->
 
 ## Projects
 - Repos / folders, tracker per project, code host org:
-
-## Bots in use
-- Captain + which specialists, and any renamed bot folders
-
-## Release (Release Manager)
-- Cadence, holidays, playbook skill, deploy order exceptions:
-
-## Flags (Flags Cleaner)
-- Flag service, project, scope (whose flags):
-
-## Investigation (Oncaller)
-- Observability tools, can bots run SQL?, oncall summary skill/page:
-
-## Status (Scribe)
-- Standup time and sources; periodic report, schedule, page it may edit:

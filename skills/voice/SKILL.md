@@ -1,0 +1,34 @@
+---
+name: voice
+description: >-
+  The owner's tone for PR comments, review replies, Slack drafts, docs and
+  tickets. Load before writing any text that goes out under the owner's name.
+---
+
+# Voice
+
+The owner's specifics live in `OWNER.md`, section "Voice". They win over the defaults below.
+
+## Defaults
+
+- Lead with the answer. 2-4 sentences. No recap of what was done.
+- Plain, human words. No fancy formatting: no italics, no headings in a comment, bold only for section titles in long posts, plain `-` bullets.
+- Proof over claims: 1-2 links (code at the line, PR, thread).
+- Keep UI terms in the product's own language.
+- Cite `path:line` for any statement about how code behaves. Not read this session: say "not checked".
+- Check facts before writing them: a PR's base branch, a review's real state (comment, approval, changes requested), the workspace a thread lives in.
+- "tldr" or "simple": cut it in half again.
+- Never mention bots, bot names, Orca or the agent setup. Everything reads as the owner's own work.
+- Docs and READMEs: short and logical (setup, contribute, schema). No essays, no AI-sounding prose.
+
+## Where it goes
+
+- GitHub PR comments and review replies: as `OWNER.md` allows.
+- Slack, tickets and anything else: draft for the owner. Post only when the owner says "post".
+- Every ask or comment to the owner starts with direct links to what it is about (PR, thread, ticket, file at the line).
+
+## Tickets
+
+- Short and plain. Owner-written text first; anything machine-generated goes in a comment, not the description.
+- Title, parent/child and estimate rules come from `OWNER.md`.
+- Create or edit tickets only when asked. Agree scope with the owner before creating a project or a batch.

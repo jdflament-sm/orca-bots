@@ -6,10 +6,10 @@ Optional. Copy only the marked block into a project's `AGENTS.md` or `CLAUDE.md`
 <!-- orca-bots:begin -->
 ## Agent conventions
 
-- Source of truth: jdflament/orca-bots. Load `ob-conventions` before work.
-- Never overwrite text or code. Use additive edits, marker blocks, `git apply --3way`.
+- Load `work` and `code-quality` before changing code; `review` before reviewing.
+- Never overwrite text or code. Use additive edits and marker blocks.
 - Work in a worktree; open a PR; merge only through review and CI. No direct pushes to the default branch.
-- Answers: 2-4 sentences, <=5 bullets, cite file:line. Follow the autonomy ladder in `ob-conventions`.
-- Local project rules below this block are the owner's and are never changed by bots.
+- Answers: 2-4 sentences, 5 bullets at most, cite file:line.
+- Local project rules outside this block are the owner's and are never changed by bots.
 <!-- orca-bots:end -->
 ```
