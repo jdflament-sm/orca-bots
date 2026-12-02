@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ROLES=(captain reviewer auditor release-manager flags-cleaner oncaller scribe toolsmith)
+ROLES=(red blue)
 # Optional: map a role to a differently named bot folder, one `role=folder` per line.
 FOLDERS="${ORCA_BOTS_FOLDERS:-$HOME/.config/orca-bots/folders}"
 DST="${ORCA_BOTS_DIR:-$HOME/.orca/bots}"

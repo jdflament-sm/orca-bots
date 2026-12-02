@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-shot, idempotent install. Safe to re-run after `git pull`.
-#   1. installs the ob-* skills for Claude Code / other agents
+#   1. installs the skills for any agent that reads ~/.agents/skills (and Claude Code via symlink)
 #   2. creates your owner profile from the template (if missing)
 #   3. installs each bot's SOUL.md + OWNER.md into the bots that exist
 set -euo pipefail
@@ -8,13 +8,20 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONF="${ORCA_BOTS_CONFIG:-$HOME/.config/orca-bots}"
 AGENTS_SKILLS="$HOME/.agents/skills"
 CLAUDE_SKILLS="$HOME/.claude/skills"
+MARK=".orca-bots"
 
 echo "== skills"
 mkdir -p "$AGENTS_SKILLS" "$CLAUDE_SKILLS"
-for s in "$ROOT"/skills/ob-*; do
+for s in "$ROOT"/skills/*/; do
   n="$(basename "$s")"
-  rsync -a --delete "$s/" "$AGENTS_SKILLS/$n/"
-  [[ -e "$CLAUDE_SKILLS/$n" ]] || ln -s "$AGENTS_SKILLS/$n" "$CLAUDE_SKILLS/$n"
+  dst="$AGENTS_SKILLS/$n"
+  if [[ -e "$dst" && ! -f "$dst/$MARK" ]]; then
+    echo "  SKIPPED $n: $dst exists and was not installed by orca-bots (rename it or remove it, then re-run)" >&2
+    continue
+  fi
+  rsync -a --delete "$s" "$dst/"
+  touch "$dst/$MARK"
+  [[ -e "$CLAUDE_SKILLS/$n" ]] || ln -s "$dst" "$CLAUDE_SKILLS/$n"
   echo "  $n"
 done
 
@@ -24,7 +31,7 @@ if [[ -f "$CONF/OWNER.md" ]]; then
   echo "  kept $CONF/OWNER.md"
 else
   cp "$ROOT/templates/OWNER.md" "$CONF/OWNER.md"
-  echo "  created $CONF/OWNER.md (Captain fills it with you: say 'set up my owner profile')"
+  echo "  created $CONF/OWNER.md (Red fills it with you: say 'set up my owner profile')"
 fi
 touch "$CONF/folders"
 
@@ -33,4 +40,4 @@ bash "$ROOT/setup/sync.sh" adopt >/dev/null 2>&1 || true
 bash "$ROOT/setup/sync.sh" apply || true
 
 echo
-echo "Done. Missing bots? In Captain's chat: 'offer the orca-bots specialists'."
+echo "Done. Blue missing? In Red's chat: 'create Blue'."
