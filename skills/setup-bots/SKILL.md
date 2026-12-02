@@ -1,5 +1,5 @@
 ---
-name: ob-setup
+name: setup-bots
 description: >-
   Install or update the orca-bots fleet (the coordinator and the reviewer) from the coordinator's chat: clone
   or pull the repo, run setup/install.sh, fill the owner profile by interview,

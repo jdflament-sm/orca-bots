@@ -1,6 +1,6 @@
 # Bootstrap checklist
 
-The coordinator does all of this through the `ob-setup` skill; this list is for checking or doing it by hand.
+The coordinator does all of this through the `setup-bots` skill; this list is for checking or doing it by hand.
 
 1. **Coordinator**: create it in Orca's Bots sidebar.
 2. **Install**: `bash setup/install.sh` (skills, `~/.config/orca-bots/OWNER.md`, SOULs). Re-run after every `git pull`.

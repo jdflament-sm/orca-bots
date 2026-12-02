@@ -26,7 +26,7 @@ Open [Agent Skills](https://agentskills.io/specification) format: `SKILL.md` wit
 | `voice` | Everyone | The owner's tone for comments, drafts, tickets |
 | `onboard` | Coordinator | New repo to project profile |
 | `learn` | Coordinator and reviewer | A correction becomes a one-line rule in the right layer |
-| `ob-setup` | Coordinator | Installer |
+| `setup-bots` | Coordinator | Installer |
 
 ## Rule layers
 

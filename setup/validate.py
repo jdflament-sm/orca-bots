@@ -19,7 +19,7 @@ required = [
     "roles/coordinator/SOUL.md",
     "roles/reviewer/SOUL.md",
 ]
-skills_expected = {"review", "code-quality", "ui-check", "work", "voice", "onboard", "learn", "ob-setup"}
+skills_expected = {"review", "code-quality", "ui-check", "work", "voice", "onboard", "learn", "setup-bots"}
 for rel in required:
     if not (ROOT / rel).is_file():
         errors.append(f"missing: {rel}")

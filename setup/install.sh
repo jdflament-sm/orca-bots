@@ -25,6 +25,14 @@ for s in "$ROOT"/skills/*/; do
   echo "  $n"
 done
 
+for d in "$AGENTS_SKILLS"/*/; do
+  n="$(basename "$d")"
+  [[ -f "$d$MARK" && ! -d "$ROOT/skills/$n" ]] || continue
+  rm -rf "$d"
+  [[ "$(readlink "$CLAUDE_SKILLS/$n" 2>/dev/null)" == "${d%/}" ]] && rm "$CLAUDE_SKILLS/$n"
+  echo "  removed $n (no longer in the repo)"
+done
+
 echo "== owner profile"
 mkdir -p "$CONF"
 if [[ -f "$CONF/OWNER.md" ]]; then
