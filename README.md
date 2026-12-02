@@ -54,6 +54,8 @@ bash ~/orca-bots/setup/create-bots.sh    # prints the reviewer offer (pass a dis
 bash ~/orca-bots/setup/install.sh        # again, once the reviewer bot exists
 ```
 
+Name the two bots whatever you like and set their avatars in Orca's bot settings (local only). The repo, skills and everything the bots produce say only coordinator and reviewer; a SOUL title is not a display name.
+
 Update: tell the coordinator "update the bots". `setup/sync.sh` updates a SOUL only while the local copy still matches the last applied one; diverged files are skipped and saved as `*.orca-bots.conflict`. `install.sh` never overwrites a skill folder it did not install.
 
 ## Layout

@@ -16,6 +16,7 @@ Goal: the owner answers a few questions and presses **Create bot** once.
 3. **Owner profile.** If `OWNER.md` is still the blank template, fill what you can read (git config, `gh api user`, `orca bot connectors`, the owner's global rules file, `orca repo list`). Then ask only what is missing, in one message, one line per question with a default: voice, who can ask the reviewer for reviews, sensitive actions, solo or team mode. Write the file; show a 5-line summary.
 4. **Create the reviewer.** Ask what to call the bots (any name; names stay inside Orca and never appear in produced work; default "Coordinator" and "Reviewer"). Run `bash setup/create-bots.sh <name>`, and tell the owner to press **Create bot** on the card.
 5. **Sync.** Once the reviewer exists: `bash setup/install.sh` again. Renamed bot folders go in `~/.config/orca-bots/folders` as `role=folder`.
-6. **Permissions.** Offer once to allow routine commands globally (read, build, git read and rebase, `gh pr view`) while keeping push, merge, posts and prod on ask.
+6. **Names and avatars.** Tell the owner they can rename the bots and set avatars in Orca's bot settings (local only), after creating or syncing them.
+7. **Permissions.** Offer once to allow routine commands globally (read, build, git read and rebase, `gh pr view`) while keeping push, merge, posts and prod on ask.
 
 Update later: "update the bots" is `git pull` plus `bash setup/install.sh`.
