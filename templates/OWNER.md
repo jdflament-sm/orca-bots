@@ -34,7 +34,7 @@ Every bot reads this file first. Keep it short; it lives outside the repo (defau
 
 ## Tickets
 - Title format, parent/child, estimates, branch and PR naming:
-<!-- Branch <login>/<ticket-lowercase>. PR title "<TICKET>: <description>". PR body: repo template plus ticket URL. No labels, not draft. -->
+<!-- 1 ticket = 1 repo. Parent tickets carry no estimate; children do. Ticket text short and plain, repo prefix in the title. Branch <login>/<ticket-lowercase>. PR title "<TICKET>: <description>". PR body: repo template plus ticket URL. No labels, not draft. -->
 
 ## Feature flags
 - Flag service, naming, when a flag is required:
