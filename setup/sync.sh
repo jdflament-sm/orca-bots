@@ -3,7 +3,7 @@
 # Never overwrites a file that changed locally since the last recorded apply.
 #   check  report only
 #   apply  copy files that are missing or still match the last applied version
-#   adopt  start tracking files that have no manifest row yet (never re-blesses tracked files)
+#   adopt  start tracking files with no manifest row; an edited file stays a conflict on the next apply
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -57,7 +57,7 @@ sync_file() {
 
   if [[ "$MODE" == adopt ]]; then
     if [[ -z "$prev_src" ]]; then
-      record "$target" "$sh" "$th"
+      record "$target" "$sh" "$sh"
       echo "adopted  $label"
     else
       echo "tracked  $label"
