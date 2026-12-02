@@ -8,7 +8,7 @@ Every bot reads this file first. Keep it short; it lives outside the repo (defau
 - Timezone, working days:
 
 ## Mode
-- solo (Blue gates every worker PR) or team (Blue reviews on request):
+- solo (the reviewer gates every worker PR) or team (the reviewer reviews on request):
 <!-- solo -->
 
 ## Voice (read by the `voice` skill)
@@ -22,10 +22,10 @@ Every bot reads this file first. Keep it short; it lives outside the repo (defau
 <!-- ~/.claude/CLAUDE.md. Repo conventions decide file locations; design follows code-quality. -->
 
 ## Who can ask
-- Who may request a Blue review or a Red task (logins):
-<!-- me; teammates request Blue on GitHub; others are ignored -->
+- Who may request a review from the reviewer or a task from the coordinator (logins):
+<!-- me; teammates request the reviewer on GitHub; others are ignored -->
 
-## Sensitive actions (always ask via Red)
+## Sensitive actions (always ask via the coordinator)
 - merge, force-push, chat posts, tracker writes, comments on shared docs, database or prod actions, new PRs or tickets nobody requested
 <!-- Never run SQL: give me the SELECT, I paste the result. Never run the test suite in repo X: CI does. -->
 

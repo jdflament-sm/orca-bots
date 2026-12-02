@@ -18,6 +18,7 @@ The owner's specifics live in `OWNER.md`, section "Voice". They win over the def
 - Cite `path:line` for any statement about how code behaves. Not read this session: say "not checked".
 - Check facts before writing them: a PR's base branch, a review's real state (comment, approval, changes requested), the workspace a thread lives in.
 - "tldr" or "simple": cut it in half again.
+- Never mention bots, bot names, Orca or the agent setup. Everything reads as the owner's own work.
 - Docs and READMEs: short and logical (setup, contribute, schema). No essays, no AI-sounding prose.
 
 ## Where it goes

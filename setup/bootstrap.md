@@ -1,12 +1,12 @@
 # Bootstrap checklist
 
-Red does all of this through the `ob-setup` skill; this list is for checking or doing it by hand.
+The coordinator does all of this through the `ob-setup` skill; this list is for checking or doing it by hand.
 
-1. **Red**: create it in Orca's Bots sidebar.
+1. **Coordinator**: create it in Orca's Bots sidebar.
 2. **Install**: `bash setup/install.sh` (skills, `~/.config/orca-bots/OWNER.md`, SOULs). Re-run after every `git pull`.
 3. **Owner profile**: fill `~/.config/orca-bots/OWNER.md`; renamed bot folders go in `~/.config/orca-bots/folders` as `role=folder`.
-4. **Blue**: `bash setup/create-bots.sh` prints the offer; run it, press **Create bot**, then `bash setup/install.sh` again.
+4. **Reviewer**: `bash setup/create-bots.sh` prints the offer; run it, press **Create bot**, then `bash setup/install.sh` again.
 5. **Agent**: Claude by default; `node setup/set-agent.mjs <agent>` switches both bots.
 6. **Permissions**: allow routine commands; keep push, merge, posts and prod on ask.
-7. **Connectors**: code host on Red and Blue; tracker and chat where Red needs them.
+7. **Connectors**: code host on the coordinator and the reviewer; tracker and chat where the coordinator needs them.
 8. **Automations**: create only what you need from `automations/README.md`, test with `run`, then enable.

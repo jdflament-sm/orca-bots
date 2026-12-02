@@ -1,9 +1,9 @@
 ---
 name: ob-setup
 description: >-
-  Install or update the orca-bots fleet (Red and Blue) from Red's chat: clone
+  Install or update the orca-bots fleet (the coordinator and the reviewer) from the coordinator's chat: clone
   or pull the repo, run setup/install.sh, fill the owner profile by interview,
-  create Blue, sync. Load when the owner says "install orca-bots", "set up the
+  create the reviewer, sync. Load when the owner says "install orca-bots", "set up the
   bots", "update the bots", or names this repo.
 ---
 
@@ -13,9 +13,9 @@ Goal: the owner answers a few questions and presses **Create bot** once.
 
 1. **Get the repo.** Clone it to `~/orca-bots` (or the folder the owner names); if it exists, `git pull`. Never commit to it unless asked.
 2. **Install.** `bash setup/install.sh` installs the skills, creates `~/.config/orca-bots/OWNER.md` from the template if missing, and syncs SOULs into existing bots.
-3. **Owner profile.** If `OWNER.md` is still the blank template, fill what you can read (git config, `gh api user`, `orca bot connectors`, the owner's global rules file, `orca repo list`). Then ask only what is missing, in one message, one line per question with a default: voice, who can ask Blue for reviews, sensitive actions, solo or team mode. Write the file; show a 5-line summary.
-4. **Create Blue.** Run `bash setup/create-bots.sh`, and tell the owner to press **Create bot** on the card.
-5. **Sync.** Once Blue exists: `bash setup/install.sh` again. Renamed bot folders go in `~/.config/orca-bots/folders` as `role=folder`.
+3. **Owner profile.** If `OWNER.md` is still the blank template, fill what you can read (git config, `gh api user`, `orca bot connectors`, the owner's global rules file, `orca repo list`). Then ask only what is missing, in one message, one line per question with a default: voice, who can ask the reviewer for reviews, sensitive actions, solo or team mode. Write the file; show a 5-line summary.
+4. **Create the reviewer.** Ask what to call the bots (any name, e.g. after a theme; names stay inside Orca and never appear in produced work; default "Coordinator" and "Reviewer"). Run `bash setup/create-bots.sh <name>`, and tell the owner to press **Create bot** on the card.
+5. **Sync.** Once the reviewer exists: `bash setup/install.sh` again. Renamed bot folders go in `~/.config/orca-bots/folders` as `role=folder`.
 6. **Permissions.** Offer once to allow routine commands globally (read, build, git read and rebase, `gh pr view`) while keeping push, merge, posts and prod on ask.
 
 Update later: "update the bots" is `git pull` plus `bash setup/install.sh`.

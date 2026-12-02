@@ -31,7 +31,7 @@ if [[ -f "$CONF/OWNER.md" ]]; then
   echo "  kept $CONF/OWNER.md"
 else
   cp "$ROOT/templates/OWNER.md" "$CONF/OWNER.md"
-  echo "  created $CONF/OWNER.md (Red fills it with you: say 'set up my owner profile')"
+  echo "  created $CONF/OWNER.md (the coordinator fills it with you: say 'set up my owner profile')"
 fi
 touch "$CONF/folders"
 
@@ -40,4 +40,4 @@ bash "$ROOT/setup/sync.sh" adopt >/dev/null 2>&1 || true
 bash "$ROOT/setup/sync.sh" apply || true
 
 echo
-echo "Done. Blue missing? In Red's chat: 'create Blue'."
+echo "Done. Reviewer bot missing? In the coordinator's chat: 'create the reviewer bot'."

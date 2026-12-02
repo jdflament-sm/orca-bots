@@ -23,7 +23,7 @@ The owner corrects something once; every agent follows it. Rules live where agen
 ## Triggers
 
 - The owner corrects you or a worker.
-- Blue flags the same problem on two PRs.
+- The reviewer flags the same problem on two PRs.
 
 ## Never
 

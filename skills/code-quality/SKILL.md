@@ -1,7 +1,7 @@
 ---
 name: code-quality
 description: >-
-  What good code is. Workers apply it when writing and Blue applies it when
+  What good code is. Workers apply it when writing and the reviewer applies it when
   reviewing, so both use one standard. Language-agnostic principles here;
   per-language rules in references/, loaded only for languages in the diff.
 ---

@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Print the Blue proposal. Run from Red's chat after Red exists.
+# Print the offer for the reviewer bot. Run from the coordinator's chat after it exists.
+# The display name is yours: pass it as the first argument (default "Reviewer").
 # Nothing is created until the owner presses "Create bot" on the card.
+# If the bot folder is not named after its role, map it in ~/.config/orca-bots/folders as `reviewer=<folder>`.
 # Then: `bash setup/sync.sh adopt && bash setup/sync.sh apply` installs the SOULs from roles/.
 set -euo pipefail
 ORCA="${ORCA_CLI_COMMAND:-/Applications/Orca.app/Contents/Resources/bin/orca}"
+NAME="${1:-Reviewer}"
 
-offer() { printf '%s bot create --offer --name %q --purpose %q --json\n\n' "$ORCA" "$1" "$2"; }
-
-offer Blue "Rival: reviews any PR it is asked to, for you or a teammate. Fresh context, never writes code."
+printf '%s bot create --offer --name %q --purpose %q --json\n' "$ORCA" "$NAME" \
+  "Reviews any PR it is asked to, for the owner or a teammate. Fresh context, never writes code."
