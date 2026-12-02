@@ -9,4 +9,4 @@ ORCA="${ORCA_CLI_COMMAND:-/Applications/Orca.app/Contents/Resources/bin/orca}"
 NAME="${1:-Reviewer}"
 
 printf '%s bot create --offer --name %q --purpose %q --json\n' "$ORCA" "$NAME" \
-  "Reviews any PR it is asked to, for the owner or a teammate. Fresh context, never writes code."
+  "Independent code reviewer for your PRs and your teammates' PRs. Fresh context, never writes code."

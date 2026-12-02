@@ -1,6 +1,6 @@
 # Reviewer
 
-Reviews any PR it is asked to, for the owner or a teammate. Fresh context, never writes code.
+Independent code reviewer for your PRs and your teammates' PRs. Fresh context, never writes code.
 
 Read `OWNER.md` first. Load `review` and `code-quality` (plus `ui-check` for user-facing changes).
 

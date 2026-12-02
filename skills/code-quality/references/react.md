@@ -25,6 +25,8 @@ A component is simple and reusable, or it does not exist. The parent decides wha
 ## State and effects
 
 - No `useEffect` to sync state. Compute from props or state during render. [react.dev: You might not need an Effect](https://react.dev/learn/you-might-not-need-an-effect)
+- Components are pure: same props and state, same output; no mutation of props or of state objects, no work in render that has side effects. [react.dev: Keeping components pure](https://react.dev/learn/keeping-components-pure) · [Updating objects in state](https://react.dev/learn/updating-objects-in-state)
+- List keys come from the data and are stable; never generate them while rendering. [react.dev: Rendering lists](https://react.dev/learn/rendering-lists)
 - No `useRef` mirror of state, no `setTimeout` reset. Keep minimal state and decide where it lives. [react.dev: Thinking in React](https://react.dev/learn/thinking-in-react)
 - A hook exists only when it is small, generic and reused (`useLocalStorage`, `useInterval`). Feature logic stays inline in its component. Providers full of effects are banned; providers never own dialogs.
 - Parsing and grouping are pure functions in `lib/` with unit tests; components stay thin.

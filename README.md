@@ -9,7 +9,7 @@ Two Orca bots and seven shared skills for any senior engineer, solo or in a team
 | **Coordinator** | The owner's only contact. Splits work, dispatches workers, keeps items, verifies CI and the reviewer's verdict, reports. Never reviews code. |
 | **Reviewer** | Reviews any PR it is asked to, for the owner or a teammate. Fresh context, never writes code. Solo mode gates worker PRs; team mode posts comment reviews on request. |
 
-The names are yours: call the bots anything, for example after a theme. They stay inside Orca and never appear in code, commits, PRs, comments or tickets. Role folders and skills use the neutral role names.
+The names are yours: call the bots anything. They stay inside Orca and never appear in code, commits, PRs, comments or tickets. Role folders and skills use the neutral role names.
 
 Workers are not bots: the coordinator starts one per task in its own worktree, and the worker owns its PR until checks are green.
 
@@ -68,7 +68,7 @@ Update: tell the coordinator "update the bots". `setup/sync.sh` updates a SOUL o
 
 ## Avatars
 
-None are shipped. Pick your own picture per bot and upload it in the bot's settings; keep personal choices (for example trainer sprites from Pokémon Showdown, a fan resource whose artwork belongs to its owners and is for private use only) out of the repo.
+None are shipped. Pick your own picture per bot and upload it in the bot's settings; keep personal choices out of the repo.
 
 ## License
 

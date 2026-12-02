@@ -18,7 +18,7 @@ description: >-
 6. Flags: say whether the change is flagged or ships dark, and list every existing path it changes. Verify; do not caveat.
 7. Infra and config: diff against a production app in the same repo and list what CI cannot prove (`code-quality/references/yaml-k8s.md`).
 8. User-facing change: run `ui-check`.
-9. Depth by risk: migrations, auth, payments, data and dependency bumps get the full pass; a typo fix does not.
+9. Depth by risk: migrations, auth, payments, data and dependency bumps get the full pass (`references/risk-checklist.md`); a typo fix does not.
 
 ## Output
 

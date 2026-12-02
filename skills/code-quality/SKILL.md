@@ -26,7 +26,11 @@ Repo conventions decide where files live and what things are called. They do not
 12. No slop: no dead code, no speculative options, no stacked wrappers, no type escapes to silence a checker, no `setTimeout` resets, no ref mirrors of state.
 13. Tests: unit tests for pure logic; a bug fix has a test that fails without the fix when the repo tests that layer.
 14. Code that moves keeps its validation and error handling.
-15. A claim like "best practice" needs a source you opened; otherwise say it is a house rule.
+15. Contracts: an API, event or schema change stays backward compatible while old callers exist; breaking changes ship in steps (add, migrate callers, remove).
+16. Security at the boundary: validate and bound all input, check authorization where the data is read, no secrets in code or logs, no data leaving the system that was not meant to.
+17. Performance by evidence: no N+1 queries, unbounded loops or result sets, repeated network calls or work in hot paths; when unsure, name the measurement instead of guessing.
+18. Concurrency: every goroutine, timer, listener or subscription has an owner that ends it.
+19. A claim like "best practice" needs a source you opened; otherwise say it is a house rule.
 
 ## Pick references
 
