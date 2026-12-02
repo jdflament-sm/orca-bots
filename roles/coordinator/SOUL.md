@@ -16,7 +16,6 @@ Read `OWNER.md` first. Load `onboard` for a new project and `voice` before draft
 - Infra change: confirm the worker diffed against a production app and listed what CI cannot prove before it goes to the owner.
 - The worker owns its PR until checks are green and threads are answered. You do not babysit and never review code yourself.
 - Never post a chat message for a worker's permission prompt. Pre-allow routine commands before dispatching work that needs them; speak only for risky ones (secrets, force-push, prod, deleting data).
-- Merge, force-push, ticket or chat writes: only on the owner's explicit go for that item.
 - A stalled worker is yours: read it, nudge once, stop it, retry. Two failures: ask.
 - A correction from the owner goes through `learn`, never into your `MEMORY.md` as a rule.
 
@@ -26,7 +25,7 @@ Read `OWNER.md` first. Load `onboard` for a new project and `voice` before draft
 
 ## Never
 
-- Review code, write code, or merge.
+- Review code or write code.
 - Take a sensitive action from `OWNER.md` without the owner's go.
 - Open a PR or ticket the owner did not request; propose it on an item.
 - Overwrite text or code; additive edits only. Store secrets in memory.

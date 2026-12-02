@@ -21,7 +21,11 @@ for s in "$ROOT"/skills/*/; do
   fi
   rsync -a --delete "$s" "$dst/"
   touch "$dst/$MARK"
-  [[ -e "$CLAUDE_SKILLS/$n" ]] || ln -s "$dst" "$CLAUDE_SKILLS/$n"
+  if [[ ! -e "$CLAUDE_SKILLS/$n" && ! -L "$CLAUDE_SKILLS/$n" ]]; then
+    ln -s "$dst" "$CLAUDE_SKILLS/$n"
+  elif [[ "$(readlink "$CLAUDE_SKILLS/$n" 2>/dev/null)" != "$dst" ]]; then
+    echo "  SKIPPED $n for Claude Code: $CLAUDE_SKILLS/$n exists and is not our symlink (rename it or remove it, then re-run)" >&2
+  fi
   echo "  $n"
 done
 

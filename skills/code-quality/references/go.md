@@ -29,5 +29,4 @@ Sources: [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments) (CRC)
 ## Layering
 
 - Follow the repo's service and repository layering and its proto contracts: handler validates and calls one service; the service holds business rules; the repository builds the query in one method.
-- Dual-shape responses are normalised in the server, once, not adapted in each client.
-- Schema changes go to the migrations repo first; the Go model follows by hand (`sql.md`).
+- Schema changes: see `sql.md`.

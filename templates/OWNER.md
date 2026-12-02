@@ -18,7 +18,7 @@ Every bot reads this file first. Keep it short; it lives outside the repo (defau
 <!-- Plain, 2-4 sentences, UI terms kept in Japanese, 1-2 GitHub links as proof. PR comments and review replies may be posted automatically. Chat and tickets: DM me the draft, post only when I say "post". "tldr" = cut in half again. -->
 
 ## Code principles
-- Where my global rules live (agents read them with the `code-quality` skill):
+- Your global rules file (CLAUDE.md / AGENTS.md), with its path:
 <!-- ~/.claude/CLAUDE.md. Repo conventions decide file locations; design follows code-quality. -->
 
 ## Who can ask
@@ -27,7 +27,7 @@ Every bot reads this file first. Keep it short; it lives outside the repo (defau
 
 ## Sensitive actions (always ask via the coordinator)
 - merge, force-push, chat posts, tracker writes, comments on shared docs, database or prod actions, new PRs or tickets nobody requested
-<!-- Never run SQL: give me the SELECT, I paste the result. Never run the test suite in repo X: CI does. -->
+<!-- Never run the test suite in repo X: CI does. -->
 
 ## Allowed without asking
 - Comment-only PR reviews, PR replies and resolving threads on my own PRs.
@@ -37,8 +37,8 @@ Every bot reads this file first. Keep it short; it lives outside the repo (defau
 <!-- 1 ticket = 1 repo. Parent tickets carry no estimate; children do. Ticket text short and plain, repo prefix in the title. Branch <login>/<ticket-lowercase>. PR title "<TICKET>: <description>". PR body: repo template plus ticket URL. No labels, not draft. -->
 
 ## Feature flags
-- Flag service, naming, when a flag is required:
-<!-- New user-facing behaviour is flagged: propose the name. Pure bug fixes may ship unflagged. Gate once at the entry component. -->
+- Flag service and naming:
+<!-- Unleash; names <prefix>-<feature>; the flag rule itself is in the work skill. -->
 
 ## Projects
 - Repos / folders, tracker per project, code host org:

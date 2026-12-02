@@ -4,7 +4,7 @@
 
 - Diff every manifest field against an existing production app in the same repo: ingress class, annotations, service account, secrets, resource requests and limits, probes, tags. Do not copy from a staging-only app.
 - A green CI plan is not proof. In the PR, list what CI cannot prove: cloud-side validation (resource tags, IAM), DNS, admission webhooks, cluster-specific ingress. Two go-live failures in the field came from skipping this step.
-- Infra repos owned by another team: do not merge unless the owner asks for that specific PR.
+- Infra repos owned by another team: merging follows the rule in `work`, for that one PR only.
 
 ## Kubernetes
 

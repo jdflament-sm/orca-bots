@@ -8,6 +8,6 @@
 - Pure functions (parsing, grouping, rules) live in a `lib` folder with no IO and no framework imports, and each has a unit test.
 - Controllers validate and call one service method. Services hold the business logic with typed params. Repositories build the query in one method; no module-level SQL fragments.
 - Do not use deprecated helpers when a replacement exists.
-- Request-driven response shape: the server picks the shape from request params, not from a server-side flag check. Dual-shape responses are normalised once on the server, not adapted in each client.
+- Request-driven response shape: the server picks the shape from request params, not from a server-side flag check.
 - In Next.js repos, a `components/views` folder is not how the framework is meant to be structured: flag it. Pages read data through services, read the language once, and compose components.
 - Monorepo: `packages/` holds what several apps reuse; `apps/` holds app-specific logic only. Imports go one way.

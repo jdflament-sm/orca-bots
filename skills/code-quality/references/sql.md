@@ -8,4 +8,3 @@
 - Go and Node models follow the schema by hand; review them against the migration.
 - A repository builds a query in one method; derive conditions inline, no module-level SQL fragments, paginate in one place. Watch for N+1 queries and unbounded result sets.
 - One-off data fixes go to the repo for one-off scripts, never into an app repo.
-- Bots never connect to a database or run SQL: write the `SELECT`, the owner pastes the result.
