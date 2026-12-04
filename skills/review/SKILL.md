@@ -13,7 +13,7 @@ description: >-
 1. Fix the head: name the commit you review. A new head means a new read; re-read anything you cited (auth entry points, config) before citing it again.
 2. Read the PR description, the full diff, then the code the diff calls or sits next to. Never judge a hunk alone.
 3. Check against `code-quality` (references for the languages in the diff). Same standard the worker used: no conflicting verdicts.
-4. Moved or new files: say for each whether it belongs there per the repo's structure rules (README, AGENTS.md). "Pure rename" is not a pass.
+4. Moved or new files: say for each whether it belongs there per the repo's structure rules (README, AGENTS.md) and whether it fits the layering: who calls it, where its state and config live. "Pure rename" is not a pass.
 5. Check the change does what the PR claims, including the unhappy path, edges (null, empty, retries, ordering), contracts (API, schema), security (input, authz, secrets), and scope creep.
 6. Tests: would the new test fail before the fix?
 7. Flags: say whether the change is flagged or ships dark, and list every existing path it changes. Verify; do not caveat.
