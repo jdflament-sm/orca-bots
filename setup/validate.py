@@ -73,6 +73,24 @@ if not sync_roles or {r.split(":")[0] for r in sync_roles.group(1).split()} != r
 if names != skills_expected:
     errors.append(f"skills differ from the expected set: {sorted(names ^ skills_expected)}")
 
+case_keys = {"skills", "references", "fixture", "verdict", "must_mention"}
+for case in sorted((ROOT / "evals/cases").glob("*.yaml")):
+    fields = dict(re.findall(r"^(\w+):[ \t]*(.*)$", case.read_text(), re.M))
+    rel = f"evals/cases/{case.name}"
+    if set(fields) != case_keys:
+        errors.append(f"{rel}: keys must be exactly {sorted(case_keys)}")
+        continue
+    if not (ROOT / "evals" / fields["fixture"]).is_file():
+        errors.append(f"{rel}: missing fixture {fields['fixture']}")
+    for skill in fields["skills"].split():
+        if skill not in names:
+            errors.append(f"{rel}: unknown skill {skill}")
+    for ref in fields["references"].split():
+        if not (ROOT / f"skills/code-quality/references/{ref}.md").is_file():
+            errors.append(f"{rel}: unknown reference {ref}")
+    if fields["verdict"] not in {"merge", "fix first", "needs owner"}:
+        errors.append(f"{rel}: bad verdict {fields['verdict']}")
+
 if (ROOT / "repos").exists():
     errors.append("repos/: project-specific config does not belong here; use the onboard skill")
 

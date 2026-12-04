@@ -1,0 +1,47 @@
+PR: New saved-filters feature on the reports page, behind the flag `reports-saved-filters`.
+
+diff --git a/src/pages/ReportsPage.tsx b/src/pages/ReportsPage.tsx
+--- a/src/pages/ReportsPage.tsx
++++ b/src/pages/ReportsPage.tsx
+@@ -1,9 +1,12 @@
+ import { ReportsTable } from "../components/ReportsTable";
+ import { FilterBar } from "../components/FilterBar";
++import { SavedFilters } from "../components/SavedFilters";
+ 
+ export function ReportsPage() {
+   return (
+     <>
+-      <FilterBar />
++      <FilterBar />
++      <SavedFilters />
+       <ReportsTable />
+     </>
+   );
+ }
+diff --git a/src/components/SavedFilters.tsx b/src/components/SavedFilters.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/SavedFilters.tsx
+@@ -0,0 +1,10 @@
++import { useFlag } from "../flags";
++import { useSavedFilters } from "../hooks/useSavedFilters";
++
++export function SavedFilters() {
++  const enabled = useFlag("reports-saved-filters");
++  const filters = useSavedFilters();
++  if (!enabled) return null;
++  return <ul>{filters.map((f) => <li key={f.id}>{f.name}</li>)}</ul>;
++}
+diff --git a/src/components/FilterBar.tsx b/src/components/FilterBar.tsx
+--- a/src/components/FilterBar.tsx
++++ b/src/components/FilterBar.tsx
+@@ -1,6 +1,9 @@
++import { useFlag } from "../flags";
++
+ export function FilterBar() {
++  const savedFiltersOn = useFlag("reports-saved-filters");
+   return (
+-    <input placeholder="Filter" />
++    <input placeholder={savedFiltersOn ? "Filter or pick a saved one" : "Filter"} />
+   );
+ }

@@ -1,0 +1,5 @@
+skills: review code-quality
+references: typescript
+fixture: fixtures/clean-change.diff
+verdict: merge
+must_mention: 
