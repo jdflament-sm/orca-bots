@@ -12,7 +12,7 @@ The owner judges UI by running it. So do you, before reporting.
 
 - Start the app with the brief's run command or preview URL, on the port the brief names.
 - Walk the changed flow end to end as a user: does it do what the PR claims? Note console errors.
-- Check every language the product ships and desktop and phone widths.
+- Check every language the product ships and desktop and phone widths. Run an overlap and overflow scan on a production build (390, 768, 1440 px) and read its screenshots; say what it does not cover (size, colour, states).
 - Check states the change touches: default, hover, focus, disabled, loading, empty, error. Keyboard path and visible focus.
 - Judge affordances, not only errors: where each control goes (inside the app or external), what a click does before you click, hierarchy and density, no repeated context in titles, familiar patterns over invented ones.
 - Hierarchy: controls take design-system variants by importance; real actions look like actions; popover triggers are quieter. One badge per row at most, for what matters; the rest is plain text.

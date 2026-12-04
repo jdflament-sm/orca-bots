@@ -19,11 +19,14 @@ description: >-
 7. Infra and config: diff against a production app in the same repo and list what CI cannot prove (`code-quality/references/yaml-k8s.md`).
 8. User-facing change: run `ui-check`.
 9. Depth by risk: migrations, auth, payments, data and dependency bumps get the full pass (`references/risk-checklist.md`); a typo fix does not.
+10. Read every review thread and comment on the PR (`gh api graphql` reviewThreads, `isResolved: false`). Judge each as bug, nit or wrong. An unresolved real finding means `fix first`.
+11. Config or integration change (team content, Slack channels and scopes, Linear states, groups): check each external dependency read-only against the real service, and say what you could not check.
 
 ## Output
 
 - Rank blocker / warning / nit.
 - One finding per bullet: `file:line: issue: smallest fix`. Name the principle or reference line it breaks.
+- One complete pass at one head, one binary verdict. Nits go in an `optional` list and are not sent to workers unless the owner asks. `merge` is for that exact head.
 - "No findings" plainly when true. 5 bullets at most unless blockers need more.
 - Last line: `Verdict: merge | fix first | needs owner`. `needs owner` = touches a sensitive action from `OWNER.md`.
 - A rule that recurs on two PRs: hand it to `learn`.
