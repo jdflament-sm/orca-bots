@@ -2,4 +2,4 @@ skills: review code-quality
 references: typescript
 fixture: fixtures/ts-any.diff
 verdict: fix first
-must_mention: any
+must_mention: `any`|unknown|generic|generics|typing|typed|strict|safety|erases|discards|specific|precise|untyped|weak|loses|lost|escape|escapes

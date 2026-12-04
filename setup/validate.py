@@ -88,6 +88,13 @@ for case in sorted((ROOT / "evals/cases").glob("*.yaml")):
     for ref in fields["references"].split():
         if not (ROOT / f"skills/code-quality/references/{ref}.md").is_file():
             errors.append(f"{rel}: unknown reference {ref}")
+    fixture_path = ROOT / "evals" / fields["fixture"]
+    runner_prompt = re.search(r'"(Review this[^$"]*)\$\(', (ROOT / "evals/run.sh").read_text()).group(1)
+    searchable = runner_prompt + (fixture_path.read_text() if fixture_path.is_file() else "")
+    for word in re.split(r"[,|]", fields["must_mention"]):
+        word = word.strip()
+        if word and re.search(rf"\b{re.escape(word)}\b", searchable, re.I):
+            errors.append(f"{rel}: must_mention '{word}' appears in the fixture or the runner prompt")
     if fields["verdict"] not in {"merge", "fix first", "needs owner"}:
         errors.append(f"{rel}: bad verdict {fields['verdict']}")
 

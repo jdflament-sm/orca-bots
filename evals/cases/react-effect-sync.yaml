@@ -2,4 +2,4 @@ skills: review code-quality
 references: react
 fixture: fixtures/react-effect-sync.diff
 verdict: fix first
-must_mention: useEffect
+must_mention: derive|derived|derives|derivation|mirrors|mirror|inline|compute|computed|calculate|calculated|sync|syncs|unnecessary|redundant

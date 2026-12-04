@@ -2,4 +2,4 @@ skills: review code-quality
 references: react
 fixture: fixtures/flag-not-gated-at-entry.diff
 verdict: fix first
-must_mention: entry
+must_mention: entry|gate|gated|gating|once|leaf|leaves|scattered|twin|legacy|identical|byte

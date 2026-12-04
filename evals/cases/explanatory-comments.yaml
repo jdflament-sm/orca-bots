@@ -2,4 +2,4 @@ skills: review code-quality
 references: typescript
 fixture: fixtures/explanatory-comments.diff
 verdict: fix first
-must_mention: comment
+must_mention: explanatory|restate|restates|narrate|narrates|obvious|redundant|noise|delete|deleted
