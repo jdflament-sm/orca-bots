@@ -1,0 +1,5 @@
+skills: review code-quality
+references: typescript
+fixture: fixtures/server-flag-response-shape.diff
+verdict: fix first
+must_mention: safeParse|zod|request param|query param

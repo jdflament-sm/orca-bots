@@ -67,6 +67,7 @@ Update: tell the coordinator "update the bots". `setup/sync.sh` updates a bot's 
 | `templates/` | `OWNER.md` and an optional `AGENTS.md` marker block |
 | `automations/` | Optional Orca automations, all waking the coordinator |
 | `setup/` | Install, sync, bot offer, validator (`python3 setup/validate.py`) |
+| `evals/` | Behaviour evals for skills: run `evals/run.sh` with your own Claude Code login before merging a skill change |
 
 ## Avatars
 

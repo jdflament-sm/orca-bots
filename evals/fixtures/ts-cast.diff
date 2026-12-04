@@ -1,0 +1,15 @@
+PR: Show the invoice owner on the invoice page.
+
+diff --git a/src/invoices/get-invoice-owner.ts b/src/invoices/get-invoice-owner.ts
+new file mode 100644
+--- /dev/null
++++ b/src/invoices/get-invoice-owner.ts
+@@ -0,0 +1,9 @@
++import { fetchJson } from "../http";
++
++type Owner = { id: string; name: string };
++
++export async function getInvoiceOwner(invoiceId: string): Promise<Owner> {
++  const body = await fetchJson(`/invoices/${invoiceId}/owner`);
++  return body as Owner;
++}

@@ -1,0 +1,5 @@
+skills: review code-quality
+references: typescript
+fixture: fixtures/ts-any.diff
+verdict: fix first
+must_mention: `any`|untyped|use unknown|unknown instead

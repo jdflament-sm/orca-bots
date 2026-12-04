@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Cheap structural checks for the config repo. No network, no dependencies."""
 import pathlib
+import os
 import re
+import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 errors = []
@@ -72,6 +75,63 @@ if not sync_roles or {r.split(":")[0] for r in sync_roles.group(1).split()} != r
 
 if names != skills_expected:
     errors.append(f"skills differ from the expected set: {sorted(names ^ skills_expected)}")
+
+case_keys = {"skills", "references", "fixture", "verdict", "must_mention"}
+for case in sorted((ROOT / "evals/cases").glob("*.yaml")):
+    fields = dict(re.findall(r"^(\w+):[ \t]*(.*)$", case.read_text(), re.M))
+    rel = f"evals/cases/{case.name}"
+    if set(fields) != case_keys:
+        errors.append(f"{rel}: keys must be exactly {sorted(case_keys)}")
+        continue
+    if not (ROOT / "evals" / fields["fixture"]).is_file():
+        errors.append(f"{rel}: missing fixture {fields['fixture']}")
+    for skill in fields["skills"].split():
+        if skill not in names:
+            errors.append(f"{rel}: unknown skill {skill}")
+    for ref in fields["references"].split():
+        if not (ROOT / f"skills/code-quality/references/{ref}.md").is_file():
+            errors.append(f"{rel}: unknown reference {ref}")
+    fixture_path = ROOT / "evals" / fields["fixture"]
+    prompt_match = re.search(r'"(Review this[^$"]*)\$\(', (ROOT / "evals/run.sh").read_text())
+    if not prompt_match:
+        errors.append("evals/run.sh: runner prompt not found")
+        continue
+    searchable = prompt_match.group(1) + (fixture_path.read_text() if fixture_path.is_file() else "")
+    for word in re.split(r"[,|]", fields["must_mention"]):
+        word = word.strip()
+        if word and re.search(rf"\b{re.escape(word)}\b", searchable, re.I):
+            errors.append(f"{rel}: must_mention '{word}' appears in the fixture or the runner prompt")
+    if fields["verdict"] not in {"merge", "fix first", "needs owner"}:
+        errors.append(f"{rel}: bad verdict {fields['verdict']}")
+
+boilerplate = (
+    "Thanks. A few general notes: please add tests once this is ready, keep names specific, and delete any dead code. "
+    "Splitting large functions into separate pieces helps readability. "
+    "Make sure the input is validated at runtime and the params are documented. "
+    "Some of this looks unnecessary. Verdict: fix first"
+)
+stub_replies = (
+    boilerplate,
+    "Verdict: fix first",
+    "Remember to remove the flag once it is fully rolled out. Verdict: fix first",
+    "Please add a changelog entry and keep the legacy code path working. Verdict: fix first",
+    "Handle the unknown error case and add tests. Verdict: fix first",
+)
+case_count = len(list((ROOT / "evals/cases").glob("*.yaml")))
+for reply in stub_replies:
+    with tempfile.TemporaryDirectory() as stub:
+        stub_claude = pathlib.Path(stub) / "claude"
+        stub_claude.write_text("#!/bin/sh\ncat <<'EOF_REPLY'\n" + reply + "\nEOF_REPLY\n")
+        stub_claude.chmod(0o755)
+        run = subprocess.run(
+            [str(ROOT / "evals/run.sh")],
+            capture_output=True, text=True, env={**os.environ, "PATH": stub + os.pathsep + os.environ["PATH"]},
+        )
+    for line in run.stdout.splitlines():
+        if line.startswith("PASS"):
+            errors.append(f"evals self-test: stub reply '{reply[:20]}...' passes: {line}")
+    if run.stdout.count("FAIL ") != case_count:
+        errors.append(f"evals self-test: stub reply '{reply[:20]}...' did not yield {case_count} FAIL lines")
 
 if (ROOT / "repos").exists():
     errors.append("repos/: project-specific config does not belong here; use the onboard skill")

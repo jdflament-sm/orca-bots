@@ -1,0 +1,5 @@
+skills: review code-quality
+references: react
+fixture: fixtures/react-prop-flag.diff
+verdict: fix first
+must_mention: composition|compose|composable|two components

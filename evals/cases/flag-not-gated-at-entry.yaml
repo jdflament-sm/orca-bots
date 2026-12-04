@@ -1,0 +1,5 @@
+skills: review code-quality
+references: react
+fixture: fixtures/flag-not-gated-at-entry.diff
+verdict: fix first
+must_mention: entry component|at the entry|gate once|gated once|read the flag once|check the flag once|twin|byte

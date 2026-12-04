@@ -1,0 +1,5 @@
+skills: review code-quality
+references: typescript
+fixture: fixtures/explanatory-comments.diff
+verdict: fix first
+must_mention: explanatory|restate|narrate
