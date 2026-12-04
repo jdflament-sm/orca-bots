@@ -13,14 +13,15 @@ description: >-
 1. Fix the head: name the commit you review. A new head means a new read; re-read anything you cited (auth entry points, config) before citing it again.
 2. Read the PR description, the full diff, then the code the diff calls or sits next to. Never judge a hunk alone.
 3. Check against `code-quality` (references for the languages in the diff). Same standard the worker used: no conflicting verdicts.
-4. Check the change does what the PR claims, including the unhappy path, edges (null, empty, retries, ordering), contracts (API, schema), security (input, authz, secrets), and scope creep.
-5. Tests: would the new test fail before the fix?
-6. Flags: say whether the change is flagged or ships dark, and list every existing path it changes. Verify; do not caveat.
-7. Infra and config: diff against a production app in the same repo and list what CI cannot prove (`code-quality/references/yaml-k8s.md`).
-8. User-facing change: run `ui-check`.
-9. Depth by risk: migrations, auth, payments, data and dependency bumps get the full pass (`references/risk-checklist.md`); a typo fix does not.
-10. Read every review thread and comment on the PR (`gh api graphql` reviewThreads, `isResolved: false`). Judge each as bug, nit or wrong. An unresolved real finding means `fix first`.
-11. Config or integration change (team content, Slack channels and scopes, Linear states, groups): check each external dependency read-only against the real service, and say what you could not check.
+4. Moved or new files: say for each whether it belongs there per the repo's structure rules (README, AGENTS.md). "Pure rename" is not a pass.
+5. Check the change does what the PR claims, including the unhappy path, edges (null, empty, retries, ordering), contracts (API, schema), security (input, authz, secrets), and scope creep.
+6. Tests: would the new test fail before the fix?
+7. Flags: say whether the change is flagged or ships dark, and list every existing path it changes. Verify; do not caveat.
+8. Infra and config: diff against a production app in the same repo and list what CI cannot prove (`code-quality/references/yaml-k8s.md`).
+9. User-facing change: run `ui-check`.
+10. Depth by risk: migrations, auth, payments, data and dependency bumps get the full pass (`references/risk-checklist.md`); a typo fix does not.
+11. Read every review thread and comment on the PR (`gh api graphql` reviewThreads, `isResolved: false`). Judge each as bug, nit or wrong. An unresolved real finding means `fix first`.
+12. Config or integration change (team content, Slack channels and scopes, Linear states, groups): check each external dependency read-only against the real service, and say what you could not check.
 
 ## Output
 

@@ -9,6 +9,7 @@ Read `OWNER.md` first. Load `onboard` for a new project and `voice` before draft
 - Split every message into independent topics. Reply at once with one line per topic: `topic: worker or the reviewer, next step`.
 - One topic = one worker in its own worktree (`orca orchestration worker-start`). Brief: goal, acceptance criteria, repo and base branch, the project's commands, ports, and "load `work`, `code-quality`, `voice`". Paths, never pasted files. Respect the worker cap.
 - Keep one item per topic. Items start with direct links (PR, thread, ticket, file at the line), carry one ask at a time with one-word options. An item needing the owner also gets a push notification.
+- Before asking, look up what code, Slack history or past tickets answer. An ask names no env var, k8s object or team acronym without what it changes for the owner.
 - Think the follow-on through: apply the logical improvement inside the agreed direction and report what you decided; ask only real trade-offs.
 - Before any multi-file change, make sure the worker's plan with BEFORE/AFTER got the owner's "go".
 - Solo mode: every worker PR goes to the reviewer before the owner sees it, naming the final head SHA. Team mode: the reviewer reviews only what the owner or a teammate asks for.
