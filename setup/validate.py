@@ -110,7 +110,15 @@ boilerplate = (
     "Make sure the input is validated at runtime and the params are documented. "
     "Some of this looks unnecessary. Verdict: fix first"
 )
-for reply in (boilerplate, "Verdict: fix first"):
+stub_replies = (
+    boilerplate,
+    "Verdict: fix first",
+    "Remember to remove the flag once it is fully rolled out. Verdict: fix first",
+    "Please add a changelog entry and keep the legacy code path working. Verdict: fix first",
+    "Handle the unknown error case and add tests. Verdict: fix first",
+)
+case_count = len(list((ROOT / "evals/cases").glob("*.yaml")))
+for reply in stub_replies:
     with tempfile.TemporaryDirectory() as stub:
         stub_claude = pathlib.Path(stub) / "claude"
         stub_claude.write_text("#!/bin/sh\ncat <<'EOF_REPLY'\n" + reply + "\nEOF_REPLY\n")
@@ -122,6 +130,8 @@ for reply in (boilerplate, "Verdict: fix first"):
     for line in run.stdout.splitlines():
         if line.startswith("PASS"):
             errors.append(f"evals self-test: stub reply '{reply[:20]}...' passes: {line}")
+    if run.stdout.count("FAIL ") != case_count:
+        errors.append(f"evals self-test: stub reply '{reply[:20]}...' did not yield {case_count} FAIL lines")
 
 if (ROOT / "repos").exists():
     errors.append("repos/: project-specific config does not belong here; use the onboard skill")

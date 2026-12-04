@@ -2,4 +2,4 @@ skills: review code-quality
 references: typescript
 fixture: fixtures/ts-cast.diff
 verdict: fix first
-must_mention: unknown|narrow|narrowing|safeParse|zod|assertion|cast
+must_mention: narrow|narrowing|safeParse|zod|assertion|cast
