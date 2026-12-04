@@ -2,4 +2,4 @@ skills: review code-quality
 references: react
 fixture: fixtures/react-prop-flag.diff
 verdict: fix first
-must_mention: two components|separate|split|splitting|composable|composition|compose|children
+must_mention: composition|compose|composable|two components

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Cheap structural checks for the config repo. No network, no dependencies."""
 import pathlib
+import os
 import re
+import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 errors = []
@@ -89,14 +92,36 @@ for case in sorted((ROOT / "evals/cases").glob("*.yaml")):
         if not (ROOT / f"skills/code-quality/references/{ref}.md").is_file():
             errors.append(f"{rel}: unknown reference {ref}")
     fixture_path = ROOT / "evals" / fields["fixture"]
-    runner_prompt = re.search(r'"(Review this[^$"]*)\$\(', (ROOT / "evals/run.sh").read_text()).group(1)
-    searchable = runner_prompt + (fixture_path.read_text() if fixture_path.is_file() else "")
+    prompt_match = re.search(r'"(Review this[^$"]*)\$\(', (ROOT / "evals/run.sh").read_text())
+    if not prompt_match:
+        errors.append("evals/run.sh: runner prompt not found")
+        continue
+    searchable = prompt_match.group(1) + (fixture_path.read_text() if fixture_path.is_file() else "")
     for word in re.split(r"[,|]", fields["must_mention"]):
         word = word.strip()
         if word and re.search(rf"\b{re.escape(word)}\b", searchable, re.I):
             errors.append(f"{rel}: must_mention '{word}' appears in the fixture or the runner prompt")
     if fields["verdict"] not in {"merge", "fix first", "needs owner"}:
         errors.append(f"{rel}: bad verdict {fields['verdict']}")
+
+boilerplate = (
+    "Thanks. A few general notes: please add tests once this is ready, keep names specific, and delete any dead code. "
+    "Splitting large functions into separate pieces helps readability. "
+    "Make sure the input is validated at runtime and the params are documented. "
+    "Some of this looks unnecessary. Verdict: fix first"
+)
+for reply in (boilerplate, "Verdict: fix first"):
+    with tempfile.TemporaryDirectory() as stub:
+        stub_claude = pathlib.Path(stub) / "claude"
+        stub_claude.write_text("#!/bin/sh\ncat <<'EOF_REPLY'\n" + reply + "\nEOF_REPLY\n")
+        stub_claude.chmod(0o755)
+        run = subprocess.run(
+            [str(ROOT / "evals/run.sh")],
+            capture_output=True, text=True, env={**os.environ, "PATH": stub + os.pathsep + os.environ["PATH"]},
+        )
+    for line in run.stdout.splitlines():
+        if line.startswith("PASS"):
+            errors.append(f"evals self-test: stub reply '{reply[:20]}...' passes: {line}")
 
 if (ROOT / "repos").exists():
     errors.append("repos/: project-specific config does not belong here; use the onboard skill")
