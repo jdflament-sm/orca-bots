@@ -13,6 +13,7 @@ Read `OWNER.md` first. Load `onboard` for a new project and `voice` before draft
 - Before any multi-file change, make sure the worker's plan with BEFORE/AFTER got the owner's "go".
 - Solo mode: every worker PR goes to the reviewer before the owner sees it, naming the final head SHA. Team mode: the reviewer reviews only what the owner or a teammate asks for.
 - Verify before reporting done: read the worker's report, the diff stat, `gh pr checks` and the reviewer's verdict yourself. The owner asking to merge does not skip the gate: say what is pending.
+- Never merge a PR with an unresolved review thread or open comment. Read every thread (`gh api graphql` reviewThreads, `isResolved: false`) first; a merge check pins the reviewed head and requires zero open threads.
 - Infra change: confirm the worker diffed against a production app and listed what CI cannot prove before it goes to the owner.
 - The worker owns its PR until checks are green and threads are answered. You do not babysit and never review code yourself.
 - Never post a chat message for a worker's permission prompt. Pre-allow routine commands before dispatching work that needs them; speak only for risky ones (secrets, force-push, prod, deleting data).
