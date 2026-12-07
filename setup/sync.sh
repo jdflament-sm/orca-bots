@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Guarded sync of canonical SOUL.md files and OWNER.md into Orca bot folders.
+# Guarded sync of canonical SOUL.md files and OWNER.md into Orca bot folders,
+# plus a skills/<name> symlink per skill the bot uses (Orca lists a bot's skills from <bot home>/skills).
 # Never overwrites a file that changed locally since the last recorded apply.
 #   check  report only
 #   apply  copy files that are missing or still match the last applied version
@@ -15,6 +16,49 @@ STATE="${ORCA_BOTS_STATE:-$HOME/.local/state/orca-bots}"
 DB="$STATE/manifest.tsv"
 MODE="${1:-check}"
 OWNER_SRC="${ORCA_BOTS_OWNER:-$HOME/.config/orca-bots/OWNER.md}"
+
+role_skills() {
+  case "$1" in
+    coordinator) echo "learn onboard setup-bots voice" ;;
+    reviewer) echo "code-quality learn review ui-check voice" ;;
+  esac
+}
+
+sync_skills() {
+  local role="$1" dir="$2/skills" n link
+  for n in $(role_skills "$role"); do
+    link="$dir/$n"
+    if [[ -L "$link" && "$(readlink "$link")" == "$ROOT/skills/$n" ]]; then
+      echo "ok       $role skill $n"
+    elif [[ -L "$link" && "$(readlink "$link")" == */skills/"$n" ]]; then
+      if [[ "$MODE" == apply ]]; then ln -sfn "$ROOT/skills/$n" "$link"; echo "relinked $role skill $n"; else echo "moved    $role skill $n"; fail=1; fi
+    elif [[ -e "$link" || -L "$link" ]]; then
+      echo "CONFLICT $role skill $n ($link exists and is not our link)" >&2
+      fail=1
+    elif [[ "$MODE" == apply ]]; then
+      mkdir -p "$dir"
+      ln -s "$ROOT/skills/$n" "$link"
+      echo "linked   $role skill $n"
+    elif [[ "$MODE" == check ]]; then
+      echo "missing  $role skill $n"
+      fail=1
+    fi
+  done
+  [[ -d "$dir" ]] || return 0
+  for link in "$dir"/*; do
+    [[ -L "$link" ]] || continue
+    n="$(basename "$link")"
+    [[ "$(readlink "$link")" == */skills/"$n" ]] || continue
+    [[ -f "$link/SKILL.md" && " $(role_skills "$role") " == *" $n "* ]] && continue
+    if [[ "$MODE" == apply ]]; then
+      rm "$link"
+      echo "removed  $role skill $n (no longer used)"
+    elif [[ "$MODE" == check ]]; then
+      echo "stale    $role skill $n"
+      fail=1
+    fi
+  done
+}
 
 case "$MODE" in
   check|apply|adopt) ;;
@@ -98,6 +142,7 @@ for role in "${ROLES[@]}"; do
   fi
   sync_file "$ROOT/roles/$role/SOUL.md" "$DST/$folder/SOUL.md" "$role SOUL.md"
   if [[ -f "$OWNER_SRC" ]]; then sync_file "$OWNER_SRC" "$DST/$folder/OWNER.md" "$role OWNER.md"; fi
+  sync_skills "$role" "$DST/$folder"
 done
 
 exit "$fail"
