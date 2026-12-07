@@ -57,7 +57,7 @@ sync_skills() {
     [[ -L "$link" ]] || continue
     n="$(basename "$link")"
     is_our_link "$link" || continue
-    [[ -f "$link/SKILL.md" && " $(role_skills "$role") " == *" $n "* ]] && continue
+    [[ " $(role_skills "$role") " == *" $n "* ]] && continue
     if [[ "$MODE" == apply ]]; then
       rm "$link"
       echo "removed  $role skill $n (no longer used)"
