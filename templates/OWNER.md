@@ -25,6 +25,12 @@ Every bot reads this file first. Keep it short; it lives outside the repo (defau
 - Who may request a review from the reviewer or a task from the coordinator (logins):
 <!-- me; teammates request the reviewer on GitHub; others are ignored -->
 
+## Reviewers
+- Requested on every PR the bots open, per code host org: team slugs (`org/team`) or logins
+- Review bots: `@copilot` (preferred; `copilot-pull-request-reviewer` also works)
+- Skip for: repos where the team has no stake (e.g. personal repos)
+<!-- my-org: my-org/my-team, @copilot. Skip: my-login/* -->
+
 ## Sensitive actions (always ask via the coordinator)
 - merge, force-push, chat posts, tracker writes, comments on shared docs, database or prod actions, new PRs or tickets nobody requested
 <!-- Never run the test suite in repo X: CI does. -->
