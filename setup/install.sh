@@ -49,7 +49,7 @@ pre = settings.setdefault("hooks", {}).setdefault("PreToolUse", [])
 if not any(h.get("command") == cmd for e in pre for h in e.get("hooks", [])):
     pre.append({"matcher": "Bash", "hooks": [{"type": "command", "command": cmd}]})
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps(settings, indent=2) + "\n")
+    path.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n")
 print("  guard-bash.py")
 PY
 

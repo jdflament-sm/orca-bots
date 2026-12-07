@@ -2,6 +2,8 @@
 # Each line: expected exit code, then the command the hook sees.
 cd "$(dirname "$0")"
 fail=0
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
 check() {
   local want="$1" cmd="$2" got
   python3 guard-bash.py <<< "$(python3 -c 'import json,sys; print(json.dumps({"tool_input": {"command": sys.argv[1]}}))' "$cmd")" 2>/dev/null
@@ -21,6 +23,20 @@ check 0 'git commit -S -m "Add the guard"'
 check 0 'git push -u origin jdflament/agent-best-practices'
 check 0 'gh pr create --title t --body "Summary"'
 check 0 'git checkout -b jdflament/work'
+printf 'x\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n' > "$tmp"
+check 2 "gh pr create --title t --body-file $tmp"
+check 2 "git commit -F $tmp"
+check 2 "gh pr comment 1 -F $tmp"
+printf 'Summary\n' > "$tmp"
+check 0 "gh pr create --title t --body-file $tmp"
+check 0 'git commit -m "x
+
+Co-authored-by: Jane Doe <jane@example.com>"'
+check 0 'gh pr create --title t --body "Generated with buf"'
+check 0 'git status && git commit -S -m x; git push origin assets-fix'
+check 0 'git log -1; echo --no-gpg-sign'
+check 0 'ls assets/ && git push origin main'
+check 0 'git status; git checkout main && echo --orphan'
 echo '{}' | python3 guard-bash.py || fail=1
 [[ "$fail" == 0 ]] && echo "hooks ok"
 exit "$fail"
