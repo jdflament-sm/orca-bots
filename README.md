@@ -24,7 +24,7 @@ Open [Agent Skills](https://agentskills.io/specification) format: `SKILL.md` wit
 | `review` | Reviewer | Review process, ranked findings, verdict |
 | `ui-check` | Workers and reviewer | Browser pass, screenshots, one design pass |
 | `voice` | Everyone | The owner's tone for comments, drafts, tickets |
-| `onboard` | Coordinator | New repo to project profile |
+| `onboard` | Coordinator and reviewer | New repo to project profile |
 | `learn` | Coordinator and reviewer | A correction becomes a one-line rule in the right layer |
 | `setup-bots` | Coordinator | Installer |
 
@@ -56,7 +56,7 @@ bash ~/orca-bots/setup/install.sh        # again, once the reviewer bot exists
 
 Name the two bots whatever you like and set their avatars in Orca's bot settings (local only). The repo, skills and everything the bots produce say only coordinator and reviewer; a SOUL title is not a display name.
 
-Update: tell the coordinator "update the bots". `setup/sync.sh` updates a bot's SOUL.md and OWNER.md only while the local copy still matches the last applied one; a locally edited file is kept and the new version is saved next to it as `*.orca-bots.conflict`. `install.sh` never overwrites a skill folder it did not install.
+Update: tell the coordinator "update the bots". `setup/sync.sh` also links each bot's skills into `<bot home>/skills/` (where Orca lists them). It updates a bot's SOUL.md and OWNER.md only while the local copy still matches the last applied one; a locally edited file is kept and the new version is saved next to it as `*.orca-bots.conflict`. `install.sh` never overwrites a skill folder it did not install.
 
 ## Layout
 
