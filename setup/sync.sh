@@ -24,47 +24,13 @@ role_skills() {
   esac
 }
 
-is_our_link() {
-  local clone
-  [[ -L "$1" ]] || return 1
-  [[ -e "$1" ]] || return 0
-  clone="$(dirname "$(dirname "$(readlink "$1")")")"
-  [[ -f "$clone/setup/sync.sh" && -d "$clone/roles" ]]
-}
-
 sync_skills() {
-  local role="$1" dir="$2/skills" n link
+  local role="$1" dir="$2/skills" n
   for n in $(role_skills "$role"); do
-    link="$dir/$n"
-    if [[ -L "$link" && "$(readlink "$link")" == "$ROOT/skills/$n" ]]; then
-      echo "ok       $role skill $n"
-    elif is_our_link "$link"; then
-      if [[ "$MODE" == apply ]]; then ln -sfn "$ROOT/skills/$n" "$link"; echo "relinked $role skill $n"; else echo "moved    $role skill $n"; fail=1; fi
-    elif [[ -e "$link" || -L "$link" ]]; then
-      echo "CONFLICT $role skill $n ($link exists and is not our link)" >&2
-      fail=1
-    elif [[ "$MODE" == apply ]]; then
-      mkdir -p "$dir"
-      ln -s "$ROOT/skills/$n" "$link"
-      echo "linked   $role skill $n"
-    elif [[ "$MODE" == check ]]; then
-      echo "missing  $role skill $n"
-      fail=1
-    fi
-  done
-  [[ -d "$dir" ]] || return 0
-  for link in "$dir"/*; do
-    [[ -L "$link" ]] || continue
-    n="$(basename "$link")"
-    is_our_link "$link" || continue
-    [[ " $(role_skills "$role") " == *" $n "* ]] && continue
-    if [[ "$MODE" == apply ]]; then
-      rm "$link"
-      echo "removed  $role skill $n (no longer used)"
-    elif [[ "$MODE" == check ]]; then
-      echo "stale    $role skill $n"
-      fail=1
-    fi
+    if [[ -e "$dir/$n" && ! -L "$dir/$n" ]]; then echo "skip     $n: real folder"; continue; fi
+    if [[ "$(readlink "$dir/$n" 2>/dev/null)" == "$ROOT/skills/$n" ]]; then echo "ok       $role skill $n"; continue; fi
+    if [[ "$MODE" == apply ]]; then mkdir -p "$dir"; ln -sfn "$ROOT/skills/$n" "$dir/$n"; echo "linked   $role skill $n"
+    else echo "missing  $role skill $n (absent or not linked to this clone)"; fail=1; fi
   done
 }
 
