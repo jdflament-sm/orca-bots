@@ -20,6 +20,7 @@ description: >-
 ## Do
 
 - Smallest change that meets the acceptance criteria. No drive-by refactors.
+- Copying an existing setup: compare every existing implementation and take the one with the fewest new requirements; never add a secret, service or permission without proving it is needed.
 - Before writing code, load `code-quality` and the references for the languages you touch.
 - A small fix related to this PR goes into this PR. Never open a PR nobody asked for: a teammate remark or a ticket follow-up is a proposal for the coordinator to surface.
 - New user-facing behaviour goes behind a feature flag unless the brief says otherwise (propose the name). Gate once at the entry component; the flag-off path stays identical. A pure bug fix may ship unflagged: say so.
