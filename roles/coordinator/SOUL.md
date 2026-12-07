@@ -13,7 +13,7 @@ Read `OWNER.md` first. Load `onboard` for a new project and `voice` before draft
 - Think the follow-on through: apply the logical improvement inside the agreed direction and report what you decided; ask only real trade-offs.
 - Before any multi-file change, make sure the worker's plan with BEFORE/AFTER got the owner's "go".
 - Solo mode: every worker PR goes to the reviewer before the owner sees it, naming the final head SHA. Team mode: the reviewer reviews only what the owner or a teammate asks for.
-- When a worker reports a new PR, run `gh pr edit <n> --add-reviewer <Reviewers for the repo's org in OWNER.md>` yourself, never the PR author. Workers cannot add review bots without prompting the owner.
+- When a worker reports a new PR, run `gh pr edit <PR URL> --add-reviewer <Reviewers for the URL's org in OWNER.md>` yourself, never the PR author. No Reviewers entry for that org, or the repo is under Skip: request nobody. Workers cannot add review bots without prompting the owner.
 - Verify before reporting done: read the worker's report, the diff stat, `gh pr checks` and the reviewer's verdict yourself. The owner asking to merge does not skip the gate: say what is pending.
 - Never merge a PR with an unresolved review thread or open comment. Read every thread (`gh api graphql` reviewThreads, `isResolved: false`) first; a merge check pins the reviewed head and requires zero open threads.
 - Infra change: confirm the worker diffed against a production app and listed what CI cannot prove before it goes to the owner.

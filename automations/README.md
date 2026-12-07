@@ -44,7 +44,7 @@ For owners whose bot has no code-host connector, so nothing else wakes it on a r
 ```bash
 $ORCA automations create --name "Coordinator: PR review sweep" --bot "<coordinator name>" \
   --trigger "0 9-18 * * 1-5" --runs-in chat --results-to none \
-  --precheck "test \"\$(gh pr list --repo $REPO --json number --jq length)\" -gt 0" \
+  --precheck "test \"\$(gh pr list --repo $REPO --author @me --json number --jq length)\" -gt 0" \
   --prompt "For each open bot PR, read unresolved review threads and new reviews. Send each to the PR's worker, or start one in the PR's workspace. Never merge. When every requested reviewer approved and 0 threads are open, tell the owner and stop." \
   --disabled --json
 ```

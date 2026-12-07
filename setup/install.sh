@@ -41,6 +41,7 @@ echo "== owner profile"
 mkdir -p "$CONF"
 if [[ -f "$CONF/OWNER.md" ]]; then
   echo "  kept $CONF/OWNER.md"
+  grep -q "^## Reviewers" "$CONF/OWNER.md" || echo "  note: OWNER.md has no '## Reviewers' section; copy it from templates/OWNER.md and fill it in"
 else
   cp "$ROOT/templates/OWNER.md" "$CONF/OWNER.md"
   echo "  created $CONF/OWNER.md (the coordinator fills it with you: say 'set up my owner profile')"
