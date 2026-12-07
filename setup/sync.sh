@@ -21,10 +21,11 @@ sync_skills() {
   local role="$1" dir="$2/skills" s n
   for s in "$ROOT"/skills/*/; do
     n="$(basename "$s")"
-    if [[ ! -L "$dir/$n" ]] && diff -rq "$s" "$dir/$n" >/dev/null 2>&1; then echo "ok       $role skill $n"; continue; fi
+    if [[ ! -L "$dir/$n" ]] && diff -rq -x .orca-bots "$s" "$dir/$n" >/dev/null 2>&1; then echo "ok       $role skill $n"; continue; fi
+    if [[ -e "$dir/$n" && ! -L "$dir/$n" && ! -f "$dir/$n/.orca-bots" ]]; then echo "CONFLICT $role skill $n: own folder, skipped" >&2; fail=1; continue; fi
     if [[ "$MODE" == apply ]]; then
       mkdir -p "$dir"; [[ -L "$dir/$n" ]] && rm "$dir/$n"
-      rsync -a --delete "$s" "$dir/$n/"; echo "copied   $role skill $n"
+      rsync -a --delete --exclude .orca-bots "$s" "$dir/$n/"; touch "$dir/$n/.orca-bots"; echo "copied   $role skill $n"
     else echo "missing  $role skill $n (absent, a link, or differs from this clone)"; fail=1; fi
   done
 }
