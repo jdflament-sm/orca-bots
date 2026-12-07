@@ -27,6 +27,7 @@ role_skills() {
 is_our_link() {
   local clone
   [[ -L "$1" ]] || return 1
+  [[ -e "$1" ]] || return 0
   clone="$(dirname "$(dirname "$(readlink "$1")")")"
   [[ -f "$clone/setup/sync.sh" && -d "$clone/roles" ]]
 }
