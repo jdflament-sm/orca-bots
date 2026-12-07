@@ -56,7 +56,7 @@ bash ~/orca-bots/setup/install.sh        # again, once the reviewer bot exists
 
 Name the two bots whatever you like and set their avatars in Orca's bot settings (local only). The repo, skills and everything the bots produce say only coordinator and reviewer; a SOUL title is not a display name.
 
-Update: tell the coordinator "update the bots". `setup/sync.sh` also links each bot's skills into `<bot home>/skills/` (where Orca lists them). It updates a bot's SOUL.md and OWNER.md only while the local copy still matches the last applied one; a locally edited file is kept and the new version is saved next to it as `*.orca-bots.conflict`. `install.sh` never overwrites a skill folder it did not install.
+Update: tell the coordinator "update the bots". `setup/sync.sh` also copies every skill into each bot's `<bot home>/skills/` (where Orca lists them; links are not listed), refreshed on each sync. `install.sh` installs skills machine-wide; the per-bot copy is what Orca lists, and a new chat loads it. A bot's own skill folder of the same name is never overwritten (CONFLICT, skipped). It updates a bot's SOUL.md and OWNER.md only while the local copy still matches the last applied one; a locally edited file is kept and the new version is saved next to it as `*.orca-bots.conflict`. `install.sh` never overwrites a skill folder it did not install.
 
 ## Layout
 
