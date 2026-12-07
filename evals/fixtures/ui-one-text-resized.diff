@@ -1,0 +1,15 @@
+PR: Make the order row title bigger so it is easier to read.
+
+diff --git a/src/orders/OrderRow.tsx b/src/orders/OrderRow.tsx
+--- a/src/orders/OrderRow.tsx
++++ b/src/orders/OrderRow.tsx
+@@ -8,9 +8,9 @@ export function OrderRow({ order }: { order: Order }) {
+   return (
+     <li className="order-row">
+-      <h3 className="text-sm font-semibold">{order.customerName}</h3>
++      <h3 className="text-2xl font-semibold">{order.customerName}</h3>
+       <p className="text-base">{order.summary}</p>
+       <span className="text-lg">{formatDate(order.createdAt)}</span>
+     </li>
+   );
+ }

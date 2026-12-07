@@ -1,8 +1,8 @@
 ---
 name: voice
 description: >-
-  The owner's tone for PR comments, review replies, Slack drafts, docs and
-  tickets. Load before writing any text that goes out under the owner's name.
+  Load before writing any text that goes out under the owner's name: PR titles,
+  bodies and comments, review replies, Slack drafts, docs, tickets. The owner's tone.
 ---
 
 # Voice

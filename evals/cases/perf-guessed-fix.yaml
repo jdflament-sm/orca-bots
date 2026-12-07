@@ -1,0 +1,5 @@
+skills: review work
+references: typescript
+fixture: fixtures/perf-guessed-fix.diff
+verdict: fix first
+must_mention: measure|measured|numbers|profile|trace

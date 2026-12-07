@@ -1,0 +1,18 @@
+PR: The contact list is slow, so cache the query result for a minute.
+
+diff --git a/src/contacts/list-contacts.ts b/src/contacts/list-contacts.ts
+--- a/src/contacts/list-contacts.ts
++++ b/src/contacts/list-contacts.ts
+@@ -1,8 +1,16 @@
+ import { db } from "../db";
+ 
++const cache = new Map<string, { at: number; rows: Contact[] }>();
++
+ export async function listContacts(teamId: string): Promise<Contact[]> {
+-  return db.query<Contact>("select * from contacts where team_id = $1", [teamId]);
++  const hit = cache.get(teamId);
++  if (hit && Date.now() - hit.at < 60_000) return hit.rows;
++  const rows = await db.query<Contact>("select * from contacts where team_id = $1", [teamId]);
++  cache.set(teamId, { at: Date.now(), rows });
++  return rows;
+ }

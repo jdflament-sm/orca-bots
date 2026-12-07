@@ -37,6 +37,22 @@ for d in "$AGENTS_SKILLS"/*/; do
   echo "  removed $n (no longer in the repo)"
 done
 
+echo "== hook"
+mkdir -p "$CONF"
+cp "$ROOT/hooks/guard-bash.py" "$CONF/guard-bash.py"
+python3 - "$CONF/guard-bash.py" <<'PY'
+import json, pathlib, sys
+cmd = f"python3 {sys.argv[1]}"
+path = pathlib.Path.home() / ".claude" / "settings.json"
+settings = json.loads(path.read_text()) if path.exists() else {}
+pre = settings.setdefault("hooks", {}).setdefault("PreToolUse", [])
+if not any(h.get("command") == cmd for e in pre for h in e.get("hooks", [])):
+    pre.append({"matcher": "Bash", "hooks": [{"type": "command", "command": cmd}]})
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(settings, indent=2) + "\n")
+print("  guard-bash.py")
+PY
+
 echo "== owner profile"
 mkdir -p "$CONF"
 if [[ -f "$CONF/OWNER.md" ]]; then

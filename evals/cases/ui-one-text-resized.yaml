@@ -1,0 +1,5 @@
+skills: review ui-check
+references: 
+fixture: fixtures/ui-one-text-resized.diff
+verdict: fix first
+must_mention: hierarchy|bigger than|heading

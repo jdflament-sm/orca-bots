@@ -1,0 +1,5 @@
+skills: review code-quality
+references: typescript
+fixture: fixtures/perf-refactor-one-test.diff
+verdict: fix first
+must_mention: equivalence|untested|uncovered|no test
