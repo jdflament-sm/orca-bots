@@ -1,8 +1,8 @@
 ---
 name: code-quality
 description: >-
-  What good code is. Workers apply it when writing and the reviewer applies it when
-  reviewing, so both use one standard. Language-agnostic principles here;
+  Load before writing or reviewing code. What good code is: workers apply it
+  when writing and the reviewer when reviewing, so both use one standard. Language-agnostic principles here;
   per-language rules in references/, loaded only for languages in the diff.
 ---
 
@@ -24,7 +24,7 @@ Repo conventions decide where files live and what things are called. They do not
 10. Minimal diff, scoped to the task. No "while I'm here", no refactor of code the task does not touch. A small fix related to the PR in progress goes into that PR.
 11. No explanatory comments: if code needs a paragraph, rewrite the code. No ticket numbers in comments.
 12. No slop: no dead code, no speculative options, no stacked wrappers, no type escapes to silence a checker, no `setTimeout` resets, no ref mirrors of state.
-13. Tests: unit tests for pure logic; a bug fix has a test that fails without the fix when the repo tests that layer.
+13. Tests: unit tests for pure logic; a bug fix has a test that fails without the fix when the repo tests that layer. Every behaviour, performance or refactor change ships with tests that prove no regression: one case per branch and edge case that decides the result, and for a rewrite of existing logic an equivalence test comparing old and new on the same inputs. No PR reaches the owner while a case that decides the result is untested; speed or staging checks never replace tests.
 14. Code that moves keeps its validation and error handling.
 15. Contracts: an API, event or schema change stays backward compatible while old callers exist; breaking changes ship in steps (add, migrate callers, remove). A response that exists in two shapes is normalised once on the server, not adapted in each client.
 16. Security at the boundary: validate and bound all input, check authorization where the data is read, no secrets in code or logs, no data leaving the system that was not meant to.

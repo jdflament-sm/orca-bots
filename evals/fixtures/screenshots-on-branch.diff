@@ -1,0 +1,16 @@
+PR: Add a script that publishes PR screenshots for the preview.
+
+diff --git a/scripts/host-shots.sh b/scripts/host-shots.sh
+new file mode 100755
+--- /dev/null
++++ b/scripts/host-shots.sh
+@@ -0,0 +1,9 @@
++#!/usr/bin/env bash
++set -euo pipefail
++pr="$1"
++git checkout --orphan "assets/pr-$pr"
++git rm -rf . >/dev/null
++cp ~/Desktop/pr-screenshots/*.png .
++git add . && git commit -m "Screenshots for #$pr"
++git push origin "assets/pr-$pr"
++echo "https://raw.githubusercontent.com/acme/app/assets/pr-$pr/shot.png"
