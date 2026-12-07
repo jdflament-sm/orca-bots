@@ -24,7 +24,7 @@ Open [Agent Skills](https://agentskills.io/specification) format: `SKILL.md` wit
 | `review` | Reviewer | Review process, ranked findings, verdict |
 | `ui-check` | Workers and reviewer | Browser pass, screenshots, one design pass |
 | `voice` | Everyone | The owner's tone for comments, drafts, tickets |
-| `onboard` | Coordinator | New repo to project profile |
+| `onboard` | Coordinator and reviewer | New repo to project profile |
 | `learn` | Coordinator and reviewer | A correction becomes a one-line rule in the right layer |
 | `setup-bots` | Coordinator | Installer |
 

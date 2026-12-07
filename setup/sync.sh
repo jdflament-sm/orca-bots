@@ -20,8 +20,15 @@ OWNER_SRC="${ORCA_BOTS_OWNER:-$HOME/.config/orca-bots/OWNER.md}"
 role_skills() {
   case "$1" in
     coordinator) echo "learn onboard setup-bots voice" ;;
-    reviewer) echo "code-quality learn review ui-check voice" ;;
+    reviewer) echo "code-quality learn onboard review ui-check voice" ;;
   esac
+}
+
+is_our_link() {
+  local clone
+  [[ -L "$1" ]] || return 1
+  clone="$(dirname "$(dirname "$(readlink "$1")")")"
+  [[ -f "$clone/setup/sync.sh" && -d "$clone/roles" ]]
 }
 
 sync_skills() {
@@ -30,7 +37,7 @@ sync_skills() {
     link="$dir/$n"
     if [[ -L "$link" && "$(readlink "$link")" == "$ROOT/skills/$n" ]]; then
       echo "ok       $role skill $n"
-    elif [[ -L "$link" && "$(readlink "$link")" == */skills/"$n" ]]; then
+    elif is_our_link "$link"; then
       if [[ "$MODE" == apply ]]; then ln -sfn "$ROOT/skills/$n" "$link"; echo "relinked $role skill $n"; else echo "moved    $role skill $n"; fail=1; fi
     elif [[ -e "$link" || -L "$link" ]]; then
       echo "CONFLICT $role skill $n ($link exists and is not our link)" >&2
@@ -48,7 +55,7 @@ sync_skills() {
   for link in "$dir"/*; do
     [[ -L "$link" ]] || continue
     n="$(basename "$link")"
-    [[ "$(readlink "$link")" == */skills/"$n" ]] || continue
+    is_our_link "$link" || continue
     [[ -f "$link/SKILL.md" && " $(role_skills "$role") " == *" $n "* ]] && continue
     if [[ "$MODE" == apply ]]; then
       rm "$link"
