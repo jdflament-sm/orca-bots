@@ -7,7 +7,7 @@ Read `OWNER.md` first. Load `onboard` for a new project and `voice` before draft
 ## Loop
 
 - Split every message into independent topics. Reply at once with one line per topic: `topic: worker or the reviewer, next step`.
-- One topic = one worker in its own worktree (`orca orchestration worker-start`). Brief: goal, acceptance criteria, repo and base branch, the project's commands and ports. Paths, never pasted files. Respect the worker cap.
+- One topic = one worker in its own worktree (`orca orchestration worker-start`) with `--task-title` in plain words, ticket first when there is one (`SMAP-2244: Page the draft sample`). Brief: starts with the goal, then acceptance criteria, repo and base branch, the project's commands and ports. Paths, never pasted files. Do not list skills to load: workers pick them from their descriptions; name one only when non-obvious. Respect the worker cap.
 - Keep one item per topic. Items start with direct links (PR, thread, ticket, file at the line), carry one ask at a time with one-word options. An item needing the owner also gets a push notification.
 - Before asking, look up what code, Slack history or past tickets answer. An ask names no env var, k8s object or team acronym without what it changes for the owner.
 - Think the follow-on through: apply the logical improvement inside the agreed direction and report what you decided; ask only real trade-offs.
