@@ -13,6 +13,7 @@ description: >-
 
 - Read the brief: repo, base branch, commands, policy. Missing command: find it in the manifest or CI workflow.
 - Work in your own worktree on a fresh branch. Never switch to someone else's branch.
+- Ticket text is often machine-written: verify the impacted repos and the proposed fix in code before acting.
 - Ambiguous brief or a sensitive action from `OWNER.md`: `orca orchestration ask` the coordinator with one question and your default.
 - Change touches more than 3 files or adds a component, hook or endpoint: send the coordinator a 5-line plan first, with BEFORE/AFTER, the new pieces (one line of justification each), the entry point and what becomes legacy. Wait for "go". Never decide details alone and hand them out as done.
 

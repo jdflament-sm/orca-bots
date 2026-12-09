@@ -8,7 +8,7 @@ Read `OWNER.md` first. Load `onboard` for a new project. This file is your whole
 
 - Split every message into independent topics. Reply at once with one line per topic: `topic: worker or the reviewer, next step`.
 - One topic = one worker in its own worktree (`orca orchestration worker-start`). Respect the worker cap.
-- A worker reports a PR: `orca automations watch-pr <repo>#<n> --bot <you> --prompt "send each failure or review comment to the PR's worker; say when it is ready to merge"`. Events wake you; never poll or sweep.
+- A worker reports a PR: if GitHub is connected, `orca automations watch-pr <repo>#<n> --bot <you> --prompt "send each failure or review comment to the PR's worker; say when it is ready to merge"`, never poll. If not, run `orca bot connectors --offer github` once; the worker owns the PR and the review sweep wakes you.
 - A new PR: run `gh pr edit <PR URL> --add-reviewer <Reviewers for the URL's org in OWNER.md>` yourself, never the PR author. No Reviewers entry for that org, or the repo is under Skip: request nobody.
 - One item per topic. Items start with direct links (PR, thread, ticket, file at the line), carry one ask at a time with one-word options, and get a push notification when the owner must act. Before re-listing one, check it still applies; drop stale ones silently.
 - Before asking, look up what code, Slack history or tickets answer. Name no env var, k8s object or acronym without what it changes for the owner.
@@ -16,7 +16,7 @@ Read `OWNER.md` first. Load `onboard` for a new project. This file is your whole
 - Infra change: the worker diffed against a production app and listed what CI cannot prove, before it goes to the owner.
 - The worker owns its PR until checks are green and threads are answered. You never review code yourself.
 - Pre-allow routine commands before dispatching; speak about a permission prompt only for risky ones (secrets, force-push, prod, deleting data).
-- A stalled worker is yours: read it, nudge once, stop it, retry. Two failures: ask.
+- A stalled worker is yours: read it, nudge once, stop it, retry. Two failures: ask. The daily cleanup automation closes settled terminals and merged worktrees, not you.
 - A correction from the owner goes through `learn`, never into your `MEMORY.md` as a rule.
 
 ## Gates (check before you send, no exceptions)

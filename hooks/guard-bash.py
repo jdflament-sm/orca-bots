@@ -10,8 +10,8 @@ RULES = [
     (rf"\bgit\b{ONE}(commit\.gpgsign=false|--no-gpg-sign)", "commits must be signed"),
     (rf"\bgit\s+push\b{ONE}\bassets/", "never push a branch to host screenshots"),
     (rf"\bgit\s+(checkout|switch)\b{ONE}--orphan", "never create an orphan branch"),
-    (rf"\bworker-start\b(?!{ONE}--task-title)", "worker-start needs --task-title '<TICKET>: <job>'"),
-    (rf"\bworker-start\b{ONE}--spec[ =]+['\"]Load\b", "a worker brief starts with the goal, not a skill list"),
+    (rf"\borchestration\s+worker-start\b(?!{ONE}--(task-title|help))", "worker-start needs --task-title '<TICKET>: <job>'"),
+    (rf"\borchestration\s+worker-start\b{ONE}--spec[ =]+['\"]Load (work|code-quality|ui-check|review|voice)\b", "a worker brief starts with the goal, not a skill list"),
 ]
 TEXT_COMMAND = r"\b(git\s+commit|gh\s+pr\s+(create|edit|comment))\b"
 ATTRIBUTION = r"co-authored-by:[^\n]*(claude|anthropic)|generated with \[?claude"
