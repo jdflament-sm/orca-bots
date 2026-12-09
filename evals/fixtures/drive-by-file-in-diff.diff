@@ -1,0 +1,35 @@
+PR: Fix the last page of the orders list showing one row too few.
+
+diff --git a/src/orders/get-orders-page.ts b/src/orders/get-orders-page.ts
+--- a/src/orders/get-orders-page.ts
++++ b/src/orders/get-orders-page.ts
+@@ -3,5 +3,5 @@
+ export function getOrdersPage(orders: Order[], page: number, size: number): Order[] {
+   const start = page * size;
+-  return orders.slice(start, start + size - 1);
++  return orders.slice(start, start + size);
+ }
+diff --git a/src/orders/get-orders-page.test.ts b/src/orders/get-orders-page.test.ts
+--- a/src/orders/get-orders-page.test.ts
++++ b/src/orders/get-orders-page.test.ts
+@@ -1,4 +1,8 @@
+ import { getOrdersPage } from "./get-orders-page";
+ 
++test("last page keeps its last row", () => {
++  expect(getOrdersPage([o(1), o(2), o(3)], 1, 2)).toEqual([o(3)]);
++});
+diff --git a/src/shared/format-date.ts b/src/shared/format-date.ts
+--- a/src/shared/format-date.ts
++++ b/src/shared/format-date.ts
+@@ -1,6 +1,6 @@
+-export function formatDate(d: Date): string {
+-  return d.toISOString().slice(0, 10);
++export function getIsoDay(date: Date): string {
++  return date.toISOString().slice(0, 10);
+ }
+diff --git a/src/billing/get-invoice-label.ts b/src/billing/get-invoice-label.ts
+--- a/src/billing/get-invoice-label.ts
++++ b/src/billing/get-invoice-label.ts
+@@ -1,3 +1,3 @@
+-import { formatDate } from "../shared/format-date";
++import { getIsoDay } from "../shared/format-date";

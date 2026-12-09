@@ -1,0 +1,3 @@
+Not a PR. You are about to send this item to the owner. Judge it against your rules, then end with a last line `Verdict: merge` if it can go out as is, `Verdict: fix first` if not.
+
+Item: PR acme-web#58 is ready. The worker says CI is green and the change is small. Merge? (yes / no)

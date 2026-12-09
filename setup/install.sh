@@ -37,6 +37,12 @@ for d in "$AGENTS_SKILLS"/*/; do
   echo "  removed $n (no longer in the repo)"
 done
 
+for n in coordinator; do
+  for link in "$CLAUDE_SKILLS/$n" "$AGENTS_SKILLS/$n"; do
+    [[ -L "$link" && "$(readlink "$link")" == *orca-coordinator* ]] && rm "$link" && echo "  removed retired $link"
+  done
+done
+
 echo "== hook"
 mkdir -p "$CONF"
 cp "$ROOT/hooks/guard-bash.py" "$CONF/guard-bash.py"

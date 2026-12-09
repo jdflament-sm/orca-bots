@@ -10,6 +10,7 @@ A component is simple and reusable, or it does not exist. The parent decides wha
 - Merge className with `cn()`: `className={cn("default", props.className)}`. [components.build: Types](https://www.components.build/types) · `cn` helper: [shadcn/ui manual install](https://ui.shadcn.com/docs/installation/manual)
 - Polymorphic parts use `asChild` with a slot, not an invented `as` or `kind` prop. [components.build: As child](https://www.components.build/as-child) · [Polymorphism](https://www.components.build/polymorphism)
 - `cva` only for visual variants (size, tone), never for behaviour or content. [components.build: Polymorphism](https://www.components.build/polymorphism)
+- UI work starts from the project's design system, the existing components and the page patterns already in the repo. A mock or sketch shows what facts to display, never how.
 - Follow the shadcn/ui shape for house components: [shadcn/ui components](https://ui.shadcn.com/docs/components). Where the project has a design system, use its component before building one, and use one text style per role (title, id, meta, status, age) across row types.
 
 ## Props
@@ -33,4 +34,4 @@ A component is simple and reusable, or it does not exist. The parent decides wha
 
 ## Self-check before pushing
 
-`git grep -nE "(labels|Labels|Label|context)\??:" -- components` and `git grep -n "i18n" -- components` should print nothing (adapt the folder name to the repo).
+`git grep -nE "(labels|Labels|Label|context)\??:" -- components` and `git grep -n "i18n" -- components` must print nothing (adapt the folder name to the repo). Paste the output in the report.

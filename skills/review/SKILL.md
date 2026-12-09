@@ -14,7 +14,7 @@ description: >-
 2. Read the PR description, the full diff, then the code the diff calls or sits next to. Never judge a hunk alone.
 3. Check against `code-quality` (references for the languages in the diff). Same standard the worker used: no conflicting verdicts.
 4. Moved or new files: say for each whether it belongs there per the repo's structure rules (README, AGENTS.md) and whether it fits the layering: who calls it, where its state and config live. "Pure rename" is not a pass.
-5. Check the change does what the PR claims, including the unhappy path, edges (null, empty, retries, ordering), contracts (API, schema), security (input, authz, secrets), and scope creep.
+5. Check the change does what the PR claims, including the unhappy path, edges (null, empty, retries, ordering), contracts (API, schema), security (input, authz, secrets), and scope: name every changed file the PR's goal does not need.
 6. Tests: would the new test fail before the fix? Block the PR (`fix first`) when a changed branch or edge case that decides the result has no test, or a rewrite has no old-vs-new equivalence test (`code-quality` principle 13).
 7. Flags: say whether the change is flagged or ships dark, and list every existing path it changes. Verify; do not caveat.
 8. Infra and config: diff against a production app in the same repo and list what CI cannot prove (`code-quality/references/yaml-k8s.md`).

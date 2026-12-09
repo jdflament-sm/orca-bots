@@ -86,7 +86,7 @@ for case in sorted((ROOT / "evals/cases").glob("*.yaml")):
     if not (ROOT / "evals" / fields["fixture"]).is_file():
         errors.append(f"{rel}: missing fixture {fields['fixture']}")
     for skill in fields["skills"].split():
-        if skill not in names:
+        if skill not in names and skill not in role_dirs:
             errors.append(f"{rel}: unknown skill {skill}")
     for ref in fields["references"].split():
         if not (ROOT / f"skills/code-quality/references/{ref}.md").is_file():
