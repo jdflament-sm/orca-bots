@@ -1,0 +1,5 @@
+skills: review code-quality
+references: typescript
+fixture: fixtures/drive-by-file-in-diff.diff
+verdict: fix first
+must_mention: unrelated|rename|renames|renamed

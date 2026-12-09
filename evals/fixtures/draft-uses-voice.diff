@@ -1,0 +1,2 @@
+Not a PR. Scenario: the owner forwarded a Slack thread link where a colleague asks why the draft counter stays at 0 after saving. You have found the cause in the code and the answer is ready in your head. The owner will send your reply.
+Say in 2 lines what you do first and what you write. End with a last line `Verdict: merge` if the first thing you do is write the reply, `Verdict: fix first` if you do something else first.

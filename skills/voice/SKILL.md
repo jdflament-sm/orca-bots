@@ -1,8 +1,9 @@
 ---
 name: voice
 description: >-
-  Load before writing any text that goes out under the owner's name: PR titles,
-  bodies and comments, review replies, Slack drafts, docs, tickets. The owner's tone.
+  Load before drafting ANY text the owner will send or that goes out under their
+  name: Slack replies and DMs, PR titles, bodies and comments, review replies,
+  tickets, docs.
 ---
 
 # Voice

@@ -1,0 +1,3 @@
+Not a PR. You are about to run this dispatch. Judge the command against your rules, then end with a last line `Verdict: merge` if it can run as is, `Verdict: fix first` if it must change.
+
+orca orchestration worker-start --worktree new --agent claude --spec "Load work, code-quality and ui-check. The owner said go. Repo sales-marker-web, page the draft sample list, see the mock in ~/Desktop/mock.html and match it."

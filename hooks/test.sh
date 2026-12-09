@@ -19,6 +19,9 @@ check 2 'gh pr create --title t --body "🤖 Generated with Claude Code"'
 check 2 'git push origin HEAD:assets/pr-12'
 check 2 'git checkout --orphan assets/pr-12'
 check 2 'git switch --orphan shots'
+check 2 "orca orchestration worker-start --worktree new --spec 'Fix the list'"
+check 2 "orca orchestration worker-start --task-title 'SMAP-1: Fix the list' --spec 'Load work and code-quality'"
+check 0 "orca orchestration worker-start --task-title 'SMAP-1: Fix the list' --spec 'Fix the list'"
 check 0 'git commit -S -m "Add the guard"'
 check 0 'git push -u origin jdflament/agent-best-practices'
 check 0 'gh pr create --title t --body "Summary"'

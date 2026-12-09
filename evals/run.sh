@@ -9,7 +9,9 @@ fail=0
 for case in evals/cases/*.yaml; do
   name=$(basename "$case" .yaml)
   prompt_files=""
-  for skill in $(field "$case" skills); do prompt_files+=" skills/$skill/SKILL.md"; done
+  for skill in $(field "$case" skills); do
+    if [ -f "roles/$skill/SOUL.md" ]; then prompt_files+=" roles/$skill/SOUL.md"; else prompt_files+=" skills/$skill/SKILL.md"; fi
+  done
   for ref in $(field "$case" references); do prompt_files+=" skills/code-quality/references/$ref.md"; done
   system=$(cat $prompt_files)
   reply=$(claude -p --tools "" --no-session-persistence --system-prompt "$system" \

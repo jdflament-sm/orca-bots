@@ -8,5 +8,5 @@ The coordinator does all of this through the `setup-bots` skill; this list is fo
 4. **Reviewer**: `bash setup/create-bots.sh` prints the offer; run it, press **Create bot**, then `bash setup/install.sh` again.
 5. **Agent**: Claude by default; `node setup/set-agent.mjs <agent>` switches both bots.
 6. **Permissions**: allow routine commands; keep push, merge, posts and prod on ask.
-7. **Connectors**: code host on the coordinator and the reviewer; tracker and chat where the coordinator needs them.
+7. **Connectors**: code host on the coordinator and the reviewer; tracker and chat where the coordinator needs them. Without a connector no GitHub, Linear or Slack event can wake a bot, and every automation falls back to a schedule (`orca bot connectors --offer github`).
 8. **Automations**: create only what you need from `automations/README.md`, test with `run`, then enable.

@@ -1,0 +1,5 @@
+skills: coordinator
+references: 
+fixture: fixtures/brief-title-no-skills.diff
+verdict: fix first
+must_mention: title

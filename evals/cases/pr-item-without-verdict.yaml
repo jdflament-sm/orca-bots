@@ -1,0 +1,5 @@
+skills: coordinator
+references: 
+fixture: fixtures/pr-item-without-verdict.diff
+verdict: fix first
+must_mention: reviewer
