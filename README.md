@@ -48,7 +48,7 @@ Manually:
 
 ```bash
 git clone https://github.com/jdflament-sm/orca-bots ~/orca-bots
-bash ~/orca-bots/setup/install.sh        # skills, OWNER.md, SOULs
+bash ~/orca-bots/setup/install.sh        # skills, OWNER.md, SOULs, automations
 $EDITOR ~/.config/orca-bots/OWNER.md
 bash ~/orca-bots/setup/create-bots.sh    # prints the reviewer offer (pass a display name): run it in the coordinator's chat
 bash ~/orca-bots/setup/install.sh        # again, once the reviewer bot exists
@@ -65,7 +65,7 @@ Update: tell the coordinator "update the bots". `setup/sync.sh` also copies ever
 | `roles/<role>/SOUL.md` | Canonical SOUL per role (`coordinator`, `reviewer`) |
 | `skills/` | The skills above |
 | `templates/` | `OWNER.md` and an optional `AGENTS.md` marker block |
-| `automations/` | Optional Orca automations, all waking the coordinator |
+| `automations/` | Optional Orca automations: prompt files and prechecks, copied by `install.sh` to `~/.config/orca-bots/automations/` |
 | `hooks/` | `guard-bash.py`, a Claude Code PreToolUse hook that blocks unsigned commits, AI attribution, screenshot branches (`install.sh` registers it in `~/.claude/settings.json`; test: `bash hooks/test.sh`) |
 | `setup/` | Install, sync, bot offer, validator (`python3 setup/validate.py`) |
 | `evals/` | Behaviour evals for skills: run `evals/run.sh` with your own Claude Code login before merging a skill change |
