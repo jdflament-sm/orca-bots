@@ -16,7 +16,7 @@ RULES = [
 TEXT_COMMAND = r"\b(git\s+commit|gh\s+pr\s+(create|edit|comment))\b"
 ATTRIBUTION = r"co-authored-by:[^\n]*(claude|anthropic)|generated with \[?claude"
 TEXT_FILE = r"(?:--body-file|--file|-F)[ =]+['\"]?([^\s'\"]+)"
-ITEM_COMMAND = r"\borca\s+bot\s+(item\s+(set|comment)|reply)\b"
+ITEM_COMMAND = r"\borca[\"}]*\s+bot\s+(item\s+(set|comment)|reply)\b"
 ITEM_TEXT_FILE = r"(?:--text-file|--comment-file)[ =]+['\"]?([^\s'\"]+)"
 DRAFT = r"\bdraft\b|\breply:|^\s*>"
 VOICE_LOADED = r"\"skill\"\s*:\s*\"voice\""

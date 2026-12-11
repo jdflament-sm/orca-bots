@@ -50,6 +50,7 @@ check 2 'orca bot item comment 3 --text "Draft: hi Sam, thanks for the review"'
 check 2 'orca bot reply 3 --text "Reply: done"'
 printf 'Draft\n' > "$tmp"
 check 2 "orca bot item set 3 --text-file $tmp"
+check 2 '"${ORCA_CLI_COMMAND:-orca}" bot item comment 3 --text "Draft: hi Sam"'
 check 0 'orca bot item comment 3 --text "Worker started, PR open"'
 check 0 'orca bot item list'
 echo '{"name":"Skill","input":{"skill":"voice"}}' > "$transcript"
