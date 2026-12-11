@@ -16,6 +16,10 @@ RULES = [
 TEXT_COMMAND = r"\b(git\s+commit|gh\s+pr\s+(create|edit|comment))\b"
 ATTRIBUTION = r"co-authored-by:[^\n]*(claude|anthropic)|generated with \[?claude"
 TEXT_FILE = r"(?:--body-file|--file|-F)[ =]+['\"]?([^\s'\"]+)"
+ITEM_COMMAND = r"\borca\s+bot\s+(item\s+(set|comment)|reply)\b"
+ITEM_TEXT_FILE = r"(?:--text-file|--comment-file)[ =]+['\"]?([^\s'\"]+)"
+DRAFT = r"\bdraft\b|\breply:|^\s*>"
+VOICE_LOADED = r"\"skill\"\s*:\s*\"voice\""
 
 
 def block(reason):
@@ -30,7 +34,8 @@ def read_file(path):
         return ""
 
 
-command = json.load(sys.stdin).get("tool_input", {}).get("command", "")
+hook_input = json.load(sys.stdin)
+command = hook_input.get("tool_input", {}).get("command", "")
 for pattern, reason in RULES:
     if re.search(pattern, command, re.I):
         block(reason)
@@ -39,3 +44,9 @@ if re.search(TEXT_COMMAND, command):
     text = command + "\n" + "\n".join(read_file(p) for p in re.findall(TEXT_FILE, command))
     if re.search(ATTRIBUTION, text, re.I):
         block("no AI attribution in commits or PR bodies")
+
+if re.search(ITEM_COMMAND, command):
+    text = command + "\n" + "\n".join(read_file(p) for p in re.findall(ITEM_TEXT_FILE, command))
+    transcript = read_file(hook_input.get("transcript_path", ""))
+    if re.search(DRAFT, text, re.I | re.M) and not re.search(VOICE_LOADED, transcript):
+        block("load the voice skill before putting a draft on an item")

@@ -6,7 +6,7 @@ tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
 check() {
   local want="$1" cmd="$2" got
-  python3 guard-bash.py <<< "$(python3 -c 'import json,sys; print(json.dumps({"tool_input": {"command": sys.argv[1]}}))' "$cmd")" 2>/dev/null
+  python3 guard-bash.py <<< "$(python3 -c 'import json,sys; print(json.dumps({"transcript_path": sys.argv[2], "tool_input": {"command": sys.argv[1]}}))' "$cmd" "${transcript:-}")" 2>/dev/null
   got=$?
   [[ "$got" == "$want" ]] || { echo "FAIL (want $want, got $got): $cmd"; fail=1; }
 }
@@ -44,6 +44,18 @@ check 0 'git status && git commit -S -m x; git push origin assets-fix'
 check 0 'git log -1; echo --no-gpg-sign'
 check 0 'ls assets/ && git push origin main'
 check 0 'git status; git checkout main && echo --orphan'
+transcript=$(mktemp)
+echo '{"type":"assistant","content":[{"name":"Read"}]}' > "$transcript"
+check 2 'orca bot item comment 3 --text "Draft: hi Sam, thanks for the review"'
+check 2 'orca bot reply 3 --text "Reply: done"'
+printf 'Draft\n' > "$tmp"
+check 2 "orca bot item set 3 --text-file $tmp"
+check 0 'orca bot item comment 3 --text "Worker started, PR open"'
+check 0 'orca bot item list'
+echo '{"name":"Skill","input":{"skill":"voice"}}' > "$transcript"
+check 0 'orca bot item comment 3 --text "Draft: hi Sam, thanks for the review"'
+check 0 "orca bot item set 3 --text-file $tmp"
+rm -f "$transcript"; transcript=
 echo '{}' | python3 guard-bash.py || fail=1
 [[ "$fail" == 0 ]] && echo "hooks ok"
 exit "$fail"
