@@ -93,6 +93,12 @@ check 2 'git -C ../web push origin HEAD:assets/pr-12'
 check 2 'git -C ../web checkout --orphan shots'
 check 2 'git --no-pager -c core.editor=true commit -m "Fix list & paging" --no-gpg-sign'
 check 0 'git -C ../web push origin main'
+# Commands inside $(...) and after if/while run, so the rules apply to them.
+check 2 'id=$(orca orchestration worker-start --spec "Goal: fix the list" --json)'
+check 2 'echo "$(git checkout --orphan shots)"'
+check 2 'if git commit --no-gpg-sign -m x; then echo ok; fi'
+check 2 'while git push origin HEAD:assets/pr-12; do break; done'
+check 0 'id=$(orca orchestration worker-start --task-title "ABC-1: Fix the list" --spec "Goal: fix the list" --json)'
 # A brief in a file is checked like an inline one.
 printf '\nLoad work, code-quality and ui-check.\nPage the list.\n' > "$tmp"
 check 2 "$W --task-title 'ABC-1: Page the list' --spec-file $tmp"

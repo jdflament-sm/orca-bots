@@ -8,7 +8,7 @@ import os
 import re
 import sys
 
-PREFIX_WORDS = {"{", "!", "then", "do", "else", "time"}
+PREFIX_WORDS = {"{", "!", "if", "elif", "while", "until", "then", "do", "else", "time"}
 ORCA = r"(.*/)?orca(-\w+)?|\$.+"
 SKILL_LIST = re.compile(r"Load (work|code-quality|ui-check|review|voice)\b", re.I)
 ATTRIBUTION = re.compile(r"^[^\w\n]*(co-authored-by:[^\n]*(claude|anthropic)|generated with \[?claude)", re.I | re.M)
@@ -38,8 +38,9 @@ def index_or_end(text, sub, start):
 def split_commands(text, i=0, nested=False):
     """Commands in shell text, as dicts of words (quotes removed), redirect targets and heredoc bodies.
     ; & | ( ) and newlines split commands, except inside quotes or $(...); backslash-newline joins lines.
-    Returns the commands and the index after the closing ) when nested."""
+    Commands inside $(...) come first. Returns the commands and the index after the closing ) when nested."""
     commands = [{"words": [], "redirects": [], "heredocs": []}]
+    substituted = []
     word, is_target, pending_heredocs = None, False, []
 
     def end_word():
@@ -58,11 +59,11 @@ def split_commands(text, i=0, nested=False):
             end = index_or_end(text, "'", i + 1)
             word, i = (word or "") + text[i + 1:end], end + 1
         elif c == '"':
-            part, i = read_double_quoted(text, i + 1)
-            word = (word or "") + part
+            part, i, inner = read_double_quoted(text, i + 1)
+            word, substituted = (word or "") + part, substituted + inner
         elif text.startswith("$(", i):
-            _, end = split_commands(text, i + 2, nested=True)
-            word, i = (word or "") + text[i:end], end
+            inner, end = split_commands(text, i + 2, nested=True)
+            word, i, substituted = (word or "") + text[i:end], end, substituted + inner
         elif c == "#" and word is None:
             i = index_or_end(text, "\n", i)
         elif c in " \t":
@@ -81,7 +82,7 @@ def split_commands(text, i=0, nested=False):
             is_target, i = not m.group(1), m.end()
         elif c == ")" and nested:
             end_word()
-            return commands, i + 1
+            return substituted + commands, i + 1
         elif c in ";&|()\n":
             end_word()
             i += 1
@@ -94,20 +95,20 @@ def split_commands(text, i=0, nested=False):
         else:
             word, i = (word or "") + c, i + 1
     end_word()
-    return commands, i
+    return substituted + commands, i
 
 
 def read_double_quoted(text, i):
-    part = ""
+    part, substituted = "", []
     while i < len(text) and text[i] != '"':
         if text[i] == "\\" and text[i + 1:i + 2] in ('"', "\\", "$", "`", "\n"):
             part, i = part + ("" if text[i + 1] == "\n" else text[i + 1]), i + 2
         elif text.startswith("$(", i):
-            _, end = split_commands(text, i + 2, nested=True)
-            part, i = part + text[i:end], end
+            inner, end = split_commands(text, i + 2, nested=True)
+            part, i, substituted = part + text[i:end], end, substituted + inner
         else:
             part, i = part + text[i], i + 1
-    return part, i + 1
+    return part, i + 1, substituted
 
 
 def read_heredoc(text, i, delimiter, dash):
