@@ -29,7 +29,7 @@ description: >-
 - One finding per bullet: `file:line: issue: smallest fix`. Name the principle or reference line it breaks.
 - One complete pass at one head, one binary verdict. Nits go in an `optional` list and are not sent to workers unless the owner asks. `merge` is for that exact head.
 - "No findings" plainly when true. 5 bullets at most unless blockers need more.
-- Last line: `Verdict: merge | fix first | needs owner`. `needs owner` = touches a sensitive action from `OWNER.md`.
+- Last line: `Verdict: merge | fix first | needs owner`. `needs owner` = touches a sensitive action from `OWNER.md` (`~/.config/orca-bots/OWNER.md` when you have no copy in your folder).
 - A rule that recurs on two PRs: hand it to `learn`.
 
 ## What may be posted
