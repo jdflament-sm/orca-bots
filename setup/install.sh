@@ -3,6 +3,7 @@
 #   1. installs the skills for any agent that reads ~/.agents/skills (and Claude Code via symlink)
 #   2. creates your owner profile from the template (if missing)
 #   3. installs each bot's SOUL.md + OWNER.md into the bots that exist
+#   4. copies automations/ (prompt files and prechecks) to $CONF/automations
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONF="${ORCA_BOTS_CONFIG:-$HOME/.config/orca-bots}"
@@ -58,6 +59,10 @@ if not any(h.get("command") == cmd for e in pre for h in e.get("hooks", [])):
     path.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n")
 print("  guard-bash.py")
 PY
+
+echo "== automations"
+rsync -a --delete "$ROOT/automations/" "$CONF/automations/"
+echo "  $CONF/automations"
 
 echo "== owner profile"
 mkdir -p "$CONF"

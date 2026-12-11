@@ -149,7 +149,7 @@ for path in ROOT.rglob("*"):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: possible secret")
             if path.name != "validate.py" and stale.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: stale project or skill name")
-            if path.relative_to(ROOT).parts[0] in {"roles", "skills", "templates"} and owner_specific.search(line):
+            if path.relative_to(ROOT).parts[0] in {"roles", "skills", "templates", "automations"} and owner_specific.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: owner- or company-specific name")
             if path.name != "validate.py" and theme_words.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: theme word")
