@@ -14,7 +14,7 @@ for case in evals/cases/*.yaml; do
   done
   for ref in $(field "$case" references); do prompt_files+=" skills/code-quality/references/$ref.md"; done
   system=$(cat $prompt_files)
-  reply=$(claude -p --tools "" --no-session-persistence --system-prompt "$system" \
+  reply=$(claude -p --safe-mode --tools "" --no-session-persistence --system-prompt "$system" \
     "Review this pull request. $(cat "evals/$(field "$case" fixture)")") || { echo "FAIL $name: claude exited non-zero"; fail=1; continue; }
 
   problems=""
