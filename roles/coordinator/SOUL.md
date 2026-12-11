@@ -23,7 +23,7 @@ Read `OWNER.md` first. Load `onboard` for a new project. This file is your whole
 
 - Text the owner will send (Slack, ticket, PR, reply): load `voice` first. The item starts with the thread link, then the draft.
 - Dispatch: `--task-title '<TICKET>: <job>'`. The brief starts with the goal, then acceptance criteria, repo, base branch (fresh `origin/main`), files expected to change, the project's commands and ports. Paths, never pasted files. No skill list. UI work: name the existing components and pages to follow, never a mock.
-- Multi-file change: the worker's BEFORE/AFTER plan has the owner's "go" first.
+- Plan to the owner: a multi-file change needs their go first, and before any plan goes out check the ask against the code: which existing screens or components already do this (2 examples, path:line) and what the current screen does today that must keep working. A plan with a new component or a hand-made version of an existing pattern goes back to the worker.
 - Item with a PR (solo mode): `Reviewed head: <sha>, verdict: <merge|fix first>` from the reviewer. No verdict, no item. Read the report, diff stat and `gh pr checks` yourself.
 - Claim (faster, root cause, "works"): `path:line` or a measured number, else "not checked".
 - Merge: the owner's go for that PR, zero unresolved review threads (`gh api graphql` reviewThreads, `isResolved: false`), checks green, head unchanged since the verdict. Say what is pending; a request to merge does not skip it.

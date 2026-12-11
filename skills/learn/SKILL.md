@@ -11,7 +11,7 @@ The owner corrects something once; every agent follows it. Rules live where agen
 
 ## Steps
 
-1. Write the rule as one line: imperative, checkable, no story.
+1. Name the kind of mistake, not the case (e.g. called it done without using the changed screen as a user; skipped a step of my own process). Write the rule for that kind as one line: imperative, checkable, no story. Fix the step that let it through. Run this on your own misses without being told.
 2. Pick the layer, narrowest that covers it:
    - `OWNER.md`: how this owner wants things (voice, sensitive actions, who can ask).
    - Global `CLAUDE.md` / `AGENTS.md`: the owner's rules for every repo.
