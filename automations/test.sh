@@ -32,8 +32,11 @@ cat > "$GH" <<'EOF'
 #!/usr/bin/env bash
 case "$1 $2" in
   "api user") [[ -z "${LOGIN_FAILS:-}" ]] && echo me ;;
+  "api graphql") [[ -z "${GRAPHQL_FAILS:-}" ]] && echo "$GRAPHQL" ;;
   "search prs")
+    [[ -n "${SEARCH_FAILS:-}" ]] && exit 1
     case "$*" in
+      *--author=@me*) echo '[{"number":5,"repository":{"name":"app"}}]' ;;
       *--review-requested=@me*) echo '[{"number":1,"repository":{"name":"app"},"author":{"login":"teammate"}},{"number":2,"repository":{"name":"app"},"author":{"login":"me"}}]' ;;
       *--review-requested=my-org/my-team*) echo '[{"number":3,"repository":{"name":"skip-me"},"author":{"login":"teammate"}},{"number":4,"repository":{"name":"app"},"author":{"login":"teammate"}}]' ;;
       *--assignee=@me*) echo '[{"number":1,"repository":{"name":"app"},"author":{"login":"teammate"}}]' ;;
@@ -55,8 +58,28 @@ lacks "#4@"
 echo "app#1@sha1" > "$ORCA_BOTS_STATE/pr-reviewed.txt"
 check 1 "${reviews[@]}"
 LOGIN_FAILS=1 check 4 "${reviews[@]}"
+SEARCH_FAILS=1 check 4 "${reviews[@]}"
 
 check 2 precheck-pr-comments.sh
 LOGIN_FAILS=1 check 4 precheck-pr-comments.sh my-org
+GRAPHQL_FAILS=1 check 4 precheck-pr-comments.sh my-org
+pr() { GRAPHQL="{\"data\":{\"repository\":{\"pullRequest\":{\"reviewThreads\":{\"nodes\":[$1]},\"comments\":{\"nodes\":[$2]}}}}}"; }
+thread() { echo "{\"isResolved\":false,\"comments\":{\"nodes\":[{\"createdAt\":\"2026-01-02T00:00:00Z\",\"author\":{\"login\":\"$1\"}}]}}"; }
+comment() { echo "{\"createdAt\":\"$3\",\"author\":{\"__typename\":\"$1\",\"login\":\"$2\"}}"; }
+mine=$(comment User me 2026-01-02T00:00:00Z)
+pr "$(thread teammate)" ""; export GRAPHQL
+check 0 precheck-pr-comments.sh my-org
+has "app#5 items waiting: 1"
+check 1 precheck-pr-comments.sh my-org
+rm "$ORCA_BOTS_STATE/pr-comments-last.txt"
+pr "$(thread me)" ""
+check 1 precheck-pr-comments.sh my-org
+pr "" "$(comment Bot ci-bot 2026-01-03T00:00:00Z)"
+check 1 precheck-pr-comments.sh my-org
+pr "" "$(comment User teammate 2026-01-01T00:00:00Z),$mine"
+check 1 precheck-pr-comments.sh my-org
+pr "" "$mine,$(comment User teammate 2026-01-03T00:00:00Z)"
+check 0 precheck-pr-comments.sh my-org
+has "app#5 items waiting: 1"
 
 [[ "$fail" == 0 ]] && echo "OK" || exit 1
