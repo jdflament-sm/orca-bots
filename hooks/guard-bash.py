@@ -8,7 +8,7 @@ import os
 import re
 import sys
 
-PREFIX_WORDS = {"{", "!", "if", "elif", "while", "until", "then", "do", "else", "time"}
+PREFIX_WORDS = {"{", "!", "env", "command", "sudo", "nohup", "xargs", "if", "elif", "while", "until", "then", "do", "else", "time"}
 ORCA = r"(.*/)?orca(-\w+)?|\$.+"
 SKILL_LIST = re.compile(r"Load (work|code-quality|ui-check|review|voice)\b", re.I)
 ATTRIBUTION = re.compile(r"^[^\w\n]*(co-authored-by:[^\n]*(claude|anthropic)|generated with \[?claude)", re.I | re.M)
@@ -38,8 +38,9 @@ def index_or_end(text, sub, start):
 def split_commands(text, i=0, nested=False):
     """Commands in shell text, as dicts of words (quotes removed), redirect targets and heredoc bodies.
     ; & | ( ) and newlines split commands, except inside quotes or $(...); backslash-newline joins lines.
-    Commands inside $(...) come first. Returns the commands and the index after the closing ) when nested."""
-    commands = [{"words": [], "redirects": [], "heredocs": []}]
+    "piped" marks a command that reads the output of the one before. Commands inside $(...) or backticks
+    come first. Returns the commands and the index after the closing ) when nested."""
+    commands = [{"words": [], "redirects": [], "heredocs": [], "piped": False}]
     substituted = []
     word, is_target, pending_heredocs = None, False, []
 
@@ -64,6 +65,10 @@ def split_commands(text, i=0, nested=False):
         elif text.startswith("$(", i):
             inner, end = split_commands(text, i + 2, nested=True)
             word, i, substituted = (word or "") + text[i:end], end, substituted + inner
+        elif c == "`":
+            end = index_or_end(text, "`", i + 1)
+            inner, _ = split_commands(text[:end], i + 1)
+            word, i, substituted = (word or "") + text[i:end + 1], end + 1, substituted + inner
         elif c == "#" and word is None:
             i = index_or_end(text, "\n", i)
         elif c in " \t":
@@ -91,7 +96,7 @@ def split_commands(text, i=0, nested=False):
                     body, i = read_heredoc(text, i, delimiter, dash)
                     owner["heredocs"].append(body)
                 pending_heredocs = []
-            commands.append({"words": [], "redirects": [], "heredocs": []})
+            commands.append({"words": [], "redirects": [], "heredocs": [], "piped": c == "|"})
         else:
             word, i = (word or "") + c, i + 1
     end_word()
@@ -106,6 +111,10 @@ def read_double_quoted(text, i):
         elif text.startswith("$(", i):
             inner, end = split_commands(text, i + 2, nested=True)
             part, i, substituted = part + text[i:end], end, substituted + inner
+        elif text[i] == "`":
+            end = index_or_end(text, "`", i + 1)
+            inner, _ = split_commands(text[:end], i + 1)
+            part, i, substituted = part + text[i:end + 1], end + 1, substituted + inner
         else:
             part, i = part + text[i], i + 1
     return part, i + 1, substituted
@@ -139,7 +148,7 @@ def git_subcommand_args(words):
         return None
     k = 1
     while k < len(words) and words[k].startswith("-"):
-        k += 2 if words[k] in ("-C", "-c") else 1
+        k += 2 if words[k] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace") else 1
     return words[k:]
 
 
@@ -158,33 +167,39 @@ def gh_api_bodies(args):
     return bodies
 
 
-def published_texts(words):
+def file_texts(paths, command, earlier):
+    """Text a command reads from the files it names: the file, what an earlier command in the same call
+    writes to it (an echo or printf, or a heredoc) and, for - (stdin), its heredoc and the command piped into it."""
+    texts = []
+    for path in paths:
+        if path == "-":
+            texts += command["heredocs"]
+            writers = earlier[-1:] if command["piped"] else []
+        else:
+            texts.append(read_file(path))
+            writers = [c for c in earlier if path in c["redirects"]]
+        for writer in writers:
+            if writer["words"][:1] in (["echo"], ["printf"]):
+                texts += [word.replace("\\n", "\n") for word in writer["words"][1:]]
+            texts += writer["heredocs"]
+    return texts
+
+
+def published_texts(words, command, earlier):
     """Text a git commit or a gh command publishes under the owner's name."""
     git_args = git_subcommand_args(words)
     if git_args and git_args[0] == "commit":
-        return git_args + [read_file(p) for p in flag_values(git_args, "-F", "--file")]
+        return git_args + file_texts(flag_values(git_args, "-F", "--file"), command, earlier)
     if words[0] != "gh":
         return []
     if words[1:2] == ["api"]:
         return gh_api_bodies(words[2:])
     if words[1:3] in (["pr", "create"], ["pr", "edit"], ["pr", "comment"], ["pr", "review"], ["issue", "create"], ["issue", "comment"]):
-        return words[3:] + [read_file(p) for p in flag_values(words[3:], "-F", "--body-file")]
+        return words[3:] + file_texts(flag_values(words[3:], "-F", "--body-file"), command, earlier)
     return []
 
 
-def item_texts(args, earlier):
-    """Text an item or reply command puts on the item, including a text file it names
-    and what an earlier command in the same call writes to that file."""
-    texts = list(args)
-    for path in flag_values(args, "--text-file", "--comment-file"):
-        texts.append(read_file(path))
-        for command in earlier:
-            if path in command["redirects"]:
-                texts += command["words"][1:] + command["heredocs"]
-    return texts
-
-
-def violation(words, earlier, transcript_path):
+def violation(words, command, earlier, transcript_path):
     git_args = git_subcommand_args(words)
     if git_args is not None:
         global_options = [w.lower() for w in words[1:len(words) - len(git_args)]]
@@ -194,7 +209,7 @@ def violation(words, earlier, transcript_path):
             return "never push a branch to host screenshots"
         if git_args[:1] in (["checkout"], ["switch"]) and "--orphan" in git_args:
             return "never create an orphan branch"
-    if any(ATTRIBUTION.search(text) for text in published_texts(words)):
+    if any(ATTRIBUTION.search(text) for text in published_texts(words, command, earlier)):
         return "no AI attribution in commits or PR bodies"
     if not re.fullmatch(ORCA, words[0]):
         return None
@@ -207,17 +222,41 @@ def violation(words, earlier, transcript_path):
             return "a worker brief starts with the goal, not a skill list"
     if words[1:4] in (["bot", "item", "set"], ["bot", "item", "comment"]) or words[1:3] == ["bot", "reply"]:
         args = words[3:] if words[2] == "reply" else words[4:]
-        if any(DRAFT.search(text) for text in item_texts(args, earlier)) and not re.search(VOICE_LOADED, read_file(transcript_path)):
+        texts = args + file_texts(flag_values(args, "--text-file", "--comment-file"), command, earlier)
+        if any(DRAFT.search(text) for text in texts) and not re.search(VOICE_LOADED, read_file(transcript_path)):
             return "load the voice skill before putting a draft on an item"
     return None
 
 
+def wrapped_script(words):
+    """The script that `sh|bash|zsh -c <script>` or `eval <script>` runs, or None."""
+    if words[0] == "eval":
+        return " ".join(words[1:])
+    if os.path.basename(words[0]) not in ("sh", "bash", "zsh"):
+        return None
+    for k, word in enumerate(words[1:-1], 1):
+        if not re.fullmatch(r"-\w+", word):
+            return None
+        if "c" in word:
+            return words[k + 1]
+    return None
+
+
+def check_script(text, transcript_path):
+    commands, _ = split_commands(text)
+    for index, command in enumerate(commands):
+        words = command["words"]
+        while words and (words[0] in PREFIX_WORDS or re.match(r"\w+=", words[0])):
+            words = words[1:]
+        if not words:
+            continue
+        script = wrapped_script(words)
+        if script is not None:
+            check_script(script, transcript_path)
+        reason = violation(words, command, commands[:index], transcript_path)
+        if reason:
+            block(reason)
+
+
 hook_input = json.load(sys.stdin)
-commands, _ = split_commands(hook_input.get("tool_input", {}).get("command", ""))
-for index, command in enumerate(commands):
-    words = command["words"]
-    while words and (words[0] in PREFIX_WORDS or re.match(r"\w+=", words[0])):
-        words = words[1:]
-    reason = violation(words, commands[:index], hook_input.get("transcript_path", "")) if words else None
-    if reason:
-        block(reason)
+check_script(hook_input.get("tool_input", {}).get("command", ""), hook_input.get("transcript_path", ""))

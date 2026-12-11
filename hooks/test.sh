@@ -99,6 +99,23 @@ check 2 'echo "$(git checkout --orphan shots)"'
 check 2 'if git commit --no-gpg-sign -m x; then echo ok; fi'
 check 2 'while git push origin HEAD:assets/pr-12; do break; done'
 check 0 'id=$(orca orchestration worker-start --task-title "ABC-1: Fix the list" --spec "Goal: fix the list" --json)'
+check 2 'env GIT_EDITOR=true git commit --no-gpg-sign -m x'
+check 2 'echo `git checkout --orphan shots`'
+check 2 'echo "sha: `git push origin HEAD:assets/pr-12`"'
+check 0 "git commit -S -m 'Mention \`git checkout --orphan\` in the docs'"
+# Wrapped commands run too.
+check 2 "sh -c 'git commit --no-gpg-sign -m x'"
+check 2 'bash -lc "git -c commit.gpgsign=false commit -m x"'
+check 2 "zsh -c 'cd web && git push origin HEAD:assets/pr-12'"
+check 2 "eval 'git checkout --orphan shots'"
+check 2 'command git commit --no-gpg-sign -m x'
+check 2 'sudo git push origin HEAD:assets/pr-12'
+check 2 'nohup git checkout --orphan shots'
+check 2 'echo x | xargs git commit --no-gpg-sign -m'
+check 2 'git --git-dir .git --work-tree . checkout --orphan shots'
+check 0 "bash -c 'git commit -S -m x'"
+check 0 "bash scripts/check.sh 'git checkout --orphan'"
+check 0 "eval \"\$(ssh-agent -s)\""
 # A brief in a file is checked like an inline one.
 printf '\nLoad work, code-quality and ui-check.\nPage the list.\n' > "$tmp"
 check 2 "$W --task-title 'ABC-1: Page the list' --spec-file $tmp"
@@ -128,6 +145,30 @@ printf '{"body": "ok\\n\\nGenerated with [Claude Code]"}' > "$tmp"
 check 2 "gh api repos/o/r/pulls/1/comments/2/replies --input $tmp"
 printf '{"body": "ok"}' > "$tmp"
 check 0 "gh api repos/o/r/pulls/1/comments/2/replies --input $tmp"
+# A message file written or piped in the same call is read too.
+check 2 "git commit -S -F - <<'EOF'
+Fix the list
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+EOF"
+check 2 "printf 'Fix the list\\n\\nCo-Authored-By: Claude <noreply@anthropic.com>\\n' | git commit -S -F -"
+check 2 "cat > msg.txt <<'EOF'
+Fix the list
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+EOF
+git commit -S -F msg.txt"
+check 2 "gh pr create --title t --body-file - <<'EOF'
+Summary
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+EOF"
+check 0 "git commit -S -F - <<'EOF'
+Fix the list
+EOF"
+check 0 "printf 'Fix the list\\n' | git commit -S -F -"
+check 0 "echo 'Co-Authored-By: Claude <noreply@anthropic.com>' || git commit -S -F -"
+check 0 "grep -v 'Co-Authored-By: Claude' msg.txt > clean.txt; git commit -S -F clean.txt"
 transcript=$(mktemp)
 echo '{"type":"assistant","content":[{"name":"Read"}]}' > "$transcript"
 check 2 'orca bot item comment 3 --text "Draft: hi Sam, thanks for the review"'
@@ -163,6 +204,12 @@ Draft: hi Sam, fixed
 EOF
 orca bot item comment 3 --text-file item.md"
 check 2 "printf 'Draft: hi Sam\\n' > item.md && orca bot item set 3 --text-file item.md"
+check 2 "orca bot item comment 3 --text-file - <<'EOF'
+Draft: hi Sam, fixed
+EOF"
+check 0 "orca bot item comment 3 --text-file - <<'EOF'
+Status: CI green
+EOF"
 echo '{"name":"Skill","input":{"skill":"voice"}}' > "$transcript"
 check 0 'orca bot item comment 3 --text "Draft: hi Sam, thanks for the review"'
 check 0 "orca bot item set 3 --text-file $tmp"
