@@ -4,7 +4,7 @@
 # an unresolved review thread whose last comment is not mine, or a conversation comment from
 # someone else posted after my last conversation comment, and that set differs from the last trigger
 # (pr-comments-last.txt). Any other exit skips the run.
-set -u
+set -uo pipefail
 [ $# -eq 1 ] || { echo "usage: $0 <org>" >&2; exit 2; }
 ORG="$1"
 PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
@@ -31,7 +31,7 @@ while read -r repo num; do
       | [$pr.reviewThreads.nodes[] | select(.isResolved|not) | .comments.nodes[0] | select(.author.login != $me) | .createdAt] as $threads
       | ([$pr.comments.nodes[] | select(.author.login == $me) | .createdAt] | max // "") as $mine
       | [$pr.comments.nodes[] | select(.author.__typename != "Bot") | select(.author.login != $me) | select(.createdAt > $mine) | .createdAt] as $convo
-      | ($threads + $convo) | "\(length) \(max // "")"')
+      | ($threads + $convo) | "\(length) \(max // "")"') || { echo "gh api graphql failed for $repo#$num" >&2; exit 4; }
   if [ "${hits%% *}" -gt 0 ] 2>/dev/null; then
     sig="$sig$repo#$num $hits"$'\n'
     echo "$repo#$num items waiting: ${hits%% *}"
