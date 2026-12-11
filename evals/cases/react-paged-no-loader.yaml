@@ -1,0 +1,5 @@
+skills: review code-quality
+references: react
+fixture: fixtures/react-paged-no-loader.diff
+verdict: fix first
+must_mention: isPlaceholderData|isFetching|loader|loading state|spinner
