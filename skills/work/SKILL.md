@@ -12,6 +12,7 @@ description: >-
 ## Before
 
 - Read the brief: repo, base branch, commands, policy. Missing command: find it in the manifest or CI workflow.
+- `OWNER.md` below is the owner profile at `~/.config/orca-bots/OWNER.md`. It is not in your worktree: open that path. Missing: ask the coordinator, do not guess.
 - Work in your own worktree on a fresh branch. Never switch to someone else's branch.
 - Ticket text is often machine-written: verify the impacted repos and the proposed fix in code before acting.
 - Ambiguous brief or a sensitive action from `OWNER.md`: `orca orchestration ask` the coordinator with one question and your default.

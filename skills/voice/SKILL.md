@@ -8,7 +8,7 @@ description: >-
 
 # Voice
 
-The owner's specifics live in `OWNER.md`, section "Voice". They win over the defaults below.
+The owner's specifics live in the owner profile, section "Voice": `~/.config/orca-bots/OWNER.md` (a bot also has a copy in its home). Open it before drafting; `OWNER.md` below is that file. They win over the defaults below.
 
 ## Defaults
 

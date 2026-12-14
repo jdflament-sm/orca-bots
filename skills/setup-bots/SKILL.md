@@ -19,4 +19,4 @@ Goal: the owner answers a few questions and presses **Create bot** once.
 6. **Names and avatars.** Tell the owner they can rename the bots and set avatars in Orca's bot settings (local only), after creating or syncing them.
 7. **Permissions.** Offer once to allow routine commands globally (read, build, git read and rebase, `gh pr view`) while keeping push, merge, posts and prod on ask.
 
-Update later: "update the bots" is `git pull` plus `bash setup/install.sh`.
+Update later ("update the bots", or a PR merged in this repo): in the clone, `git switch main && git pull --ff-only`, then `bash setup/install.sh`. Never install from another branch or a worktree.

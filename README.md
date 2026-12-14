@@ -1,6 +1,6 @@
 # Orca bots
 
-Two Orca bots and seven shared skills for any senior engineer, solo or in a team. Correct something once and every agent follows it. Everything personal lives in one local `OWNER.md`, never here. **No secrets.**
+Two Orca bots and eight shared skills for any senior engineer, solo or in a team. Correct something once and every agent follows it. Everything personal lives in one local `OWNER.md`, never here. **No secrets.**
 
 ## Bots
 
