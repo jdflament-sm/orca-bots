@@ -13,3 +13,5 @@ jobs:
         run: python3 setup/validate.py
       - name: Hook tests
         run: bash hooks/test.sh
+      - name: Precheck tests
+        run: bash automations/test.sh

@@ -1,39 +1,59 @@
 # Automations
 
-Optional. Create disabled, inspect, run once, then enable. Every automation wakes the coordinator, so you keep one chat. The coordinator creates these per project after `onboard`, with the owner's go.
+Optional. Each runs on a schedule in a new chat of its bot. An automation on the reviewer sends the coordinator a question when the owner must decide; otherwise its result stays in its own chat.
+
+`setup/install.sh` copies this folder to `~/.config/orca-bots/automations/`. The automation's prompt points at a prompt file there, plus its local values. Prechecks need `gh` and `jq`; their state goes in `~/.local/state/orca-bots/`. Values specific to you (org, team, channel, page) live in `OWNER.md` or in the precheck arguments, never in these files.
 
 ```bash
-ORCA=/Applications/Orca.app/Contents/Resources/bin/orca
-REPO=owner/repo   # scope with in=owner/repo
+ORCA="${ORCA_CLI_COMMAND:-orca}"
+A='$HOME/.config/orca-bots/automations'
 ```
 
-## PR opened (solo mode)
+## Cleanup (coordinator, daily)
+
+Closes idle terminals and removes worktrees whose work has shipped.
 
 ```bash
-$ORCA automations create --name "Coordinator: PR opened" --bot "<coordinator name>" \
-  --on "github.pull_request_opened in=$REPO" --runs-in chat --results-to none \
-  --prompt "A PR opened. If a worker owns it, ask the reviewer to gate it. Report only if the owner must act." \
+$ORCA automations create --name "Cleanup" --bot "<coordinator name>" \
+  --trigger "0 18 * * *" --timezone <tz> --runs-in new --results-to chat \
+  --prompt "Read ~/.config/orca-bots/automations/cleanup.md and do it." \
   --disabled --json
 ```
 
-## Review requested
+## PR comments (reviewer, weekday hours)
+
+Triages review comments on your open PRs and asks for a go. The org comes from `OWNER.md` (Projects).
 
 ```bash
-$ORCA automations create --name "Coordinator: review requested" --bot "<coordinator name>" \
-  --on "github.review_requested in=$REPO" --runs-in chat --results-to chat \
-  --prompt "A review was requested. Ask the reviewer to review it with a comment review only, then summarize for the owner." \
+$ORCA automations create --name "PR comments" --bot "<reviewer name>" \
+  --trigger "0 9-19 * * 1-5" --timezone <tz> --runs-in new --results-to chat \
+  --precheck "$A/precheck-pr-comments.sh <org>" --precheck-timeout 60 \
+  --prompt "Read ~/.config/orca-bots/automations/pr-comments.md and do it. Coordinator: bot:<coordinator name>." \
   --disabled --json
 ```
 
-## Queue sweep (catches what events miss)
+## PR review (reviewer, four times a weekday)
 
-The precheck exits non-zero (skip, no tokens) when there is nothing to do.
+Reviews teammates' PRs that request you or your team. Review style and the review-request channel come from `OWNER.md` (Voice, Who can ask).
 
 ```bash
-$ORCA automations create --name "Coordinator: queue sweep" --bot "<coordinator name>" \
-  --trigger "0 */2 * * *" --runs-in chat --results-to none \
-  --precheck "test \"\$(gh pr list --repo $REPO --json number --jq length)\" -gt 0" \
-  --prompt "Sweep: red CI, conflicts, stalled workers. Hand each to its worker; stay silent if nothing changed." \
+P="$A/precheck-pr-reviews.sh <org> --team <org/team> --skip-repo <repo>"
+$ORCA automations create --name "PR review" --bot "<reviewer name>" \
+  --trigger "15 9,12,15,18 * * 1-5" --timezone <tz> --runs-in new --results-to chat \
+  --precheck "$P" --precheck-timeout 60 \
+  --prompt "Read ~/.config/orca-bots/automations/pr-review.md and do it. Precheck: $P. Coordinator: bot:<coordinator name>." \
+  --disabled --json
+```
+
+## Contributions page (coordinator, weekly check)
+
+Refreshes your contributions page. Fill the `OWNER.md` section "Contributions page" first. The last argument is the minimum days between runs: 6 for weekly, 13 for every two weeks.
+
+```bash
+$ORCA automations create --name "Contributions page" --bot "<coordinator name>" \
+  --trigger "0 10 * * 1" --timezone <tz> --runs-in new --results-to chat \
+  --precheck "$A/precheck-interval.sh contributions 13" --precheck-timeout 60 \
+  --prompt "Read ~/.config/orca-bots/automations/contributions.md and do it." \
   --disabled --json
 ```
 
@@ -46,31 +66,6 @@ $ORCA automations watch-pr owner/repo#123 --bot "<coordinator name>" \
   --prompt "Send each failure or review comment to the PR's worker; say when it is ready to merge" --json
 ```
 
-## PR review sweep (no code-host connector)
-
-For owners whose bot has no code-host connector, so nothing else wakes it on a review.
-
-```bash
-$ORCA automations create --name "Coordinator: PR review sweep" --bot "<coordinator name>" \
-  --trigger "0 9-18 * * 1-5" --runs-in chat --results-to none \
-  --precheck "test \"\$(gh pr list --repo $REPO --author @me --json number --jq length)\" -gt 0" \
-  --prompt "For each open bot PR, read unresolved review threads and new reviews. Send each to the PR's worker, or start one in the PR's workspace. Never merge. When every requested reviewer approved and 0 threads are open, tell the owner and stop." \
-  --disabled --json
-```
-
-## Cleanup (recommended, daily)
-
-Closes settled worker terminals and removes merged worktrees, so the coordinator never does.
-
-```bash
-$ORCA automations create --name "Coordinator: cleanup" --bot "<coordinator name>" \
-  --trigger "0 18 * * *" --runs-in new --results-to none \
-  --prompt "Close settled worker terminals and remove worktrees whose PR is merged or closed. Keep any with uncommitted work and list them." \
-  --disabled --json
-```
-
-Check `orca automations create --help` for the event names your Orca build supports.
-
 ## Manage
 
 ```bash
@@ -81,4 +76,4 @@ $ORCA automations runs --id <id> --json
 $ORCA automations remove <id> --json
 ```
 
-Never enable before a manual `run` produces a report you approve. Prefer events over schedules; every schedule gets a `--precheck`.
+Never enable before a manual `run` you approve. `run` skips the precheck, so run the precheck by hand and read its exit code (0 runs, 1 skips, 2 or more is broken). A schedule gets a precheck when a cheap command can tell there is nothing to do. With the GitHub connector, an `--on` event can replace a schedule (`orca automations trigger-options`).
