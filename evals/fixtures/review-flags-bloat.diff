@@ -13,7 +13,7 @@ new file mode 100644
 +  return text.padStart(options.padStart ?? 0);
 +}
 +
-+export function formatTotalWrapper(total: number): string {
++export function formatTotalForReceipt(total: number): string {
 +  return formatTotal(total);
 +}
 diff --git a/src/receipt/render-receipt.ts b/src/receipt/render-receipt.ts
