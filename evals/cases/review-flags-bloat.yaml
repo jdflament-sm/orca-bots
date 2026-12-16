@@ -1,0 +1,5 @@
+skills: review
+references: typescript
+fixture: fixtures/review-flags-bloat.diff
+verdict: fix first
+must_mention: wrapper|formatTotalWrapper
