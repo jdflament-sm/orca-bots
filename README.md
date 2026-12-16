@@ -20,7 +20,6 @@ Open [Agent Skills](https://agentskills.io/specification) format: `SKILL.md` wit
 | Skill | Used by | What |
 | --- | --- | --- |
 | `work` | Workers | Scope, own worktree, signed commits, screenshots, own the PR until green |
-| `code-quality` | Workers and reviewer | What good code is; `references/` for TypeScript, React, Go, YAML/Kubernetes, SQL |
 | `review` | Reviewer | Review process, ranked findings, verdict |
 | `ui-check` | Workers and reviewer | Browser pass, screenshots, one design pass |
 | `voice` | Everyone | The owner's tone for comments, drafts, tickets |

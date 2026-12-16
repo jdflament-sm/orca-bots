@@ -10,7 +10,7 @@ import sys
 
 PREFIX_WORDS = {"{", "!", "env", "command", "sudo", "nohup", "xargs", "if", "elif", "while", "until", "then", "do", "else", "time"}
 ORCA = r"(.*/)?orca(-\w+)?|\$.+"
-SKILL_LIST = re.compile(r"Load (work|code-quality|ui-check|review|voice)\b", re.I)
+SKILL_LIST = re.compile(r"Load (work|(jd-sm-skills:)?code-quality|ui-check|review|voice)\b", re.I)
 ATTRIBUTION = re.compile(r"^[^\w\n]*(co-authored-by:[^\n]*(claude|anthropic)|generated with \[?claude)", re.I | re.M)
 DRAFT = re.compile(r"^[\s*#>_-]*((updated|reply|thread|holding|short|new)\s+)?(draft|reply)\b[^\n]{0,90}:|^\s*>", re.I | re.M)
 VOICE_LOADED = r"\"skill\"\s*:\s*\"voice\""

@@ -3,7 +3,7 @@ name: review
 description: >-
   Review a pull request or diff: read it and the code it touches, rank
   findings with file:line and the smallest fix, give a verdict. Process only;
-  the quality standard comes from code-quality.
+  the quality standard comes from jd-sm-skills:code-quality.
 ---
 
 # Review
@@ -12,16 +12,21 @@ description: >-
 
 1. Fix the head: name the commit you review. A new head means a new read; re-read anything you cited (auth entry points, config) before citing it again.
 2. Read the PR description, the full diff, then the code the diff calls or sits next to. Never judge a hunk alone.
-3. Check against `code-quality` (references for the languages in the diff). Same standard the worker used: no conflicting verdicts.
+3. Check against `jd-sm-skills:code-quality` (references for the languages in the diff). Same standard the worker used: no conflicting verdicts.
 4. Moved or new files: say for each whether it belongs there per the repo's structure rules (README, AGENTS.md) and whether it fits the layering: who calls it, where its state and config live. "Pure rename" is not a pass.
 5. Check the change does what the PR claims, including the unhappy path, edges (null, empty, retries, ordering), contracts (API, schema), security (input, authz, secrets), and scope: name every changed file the PR's goal does not need.
-6. Tests: would the new test fail before the fix? Block the PR (`fix first`) when a changed branch or edge case that decides the result has no test, or a rewrite has no old-vs-new equivalence test (`code-quality` principle 13).
+6. Tests: would the new test fail before the fix? Block the PR (`fix first`) when a changed branch or edge case that decides the result has no test, or a rewrite has no old-vs-new equivalence test (`jd-sm-skills:code-quality` principle 13).
 7. Flags: say whether the change is flagged or ships dark, and list every existing path it changes. Verify; do not caveat.
-8. Infra and config: diff against a production app in the same repo and list what CI cannot prove (`code-quality/references/yaml-k8s.md`).
-9. User-facing change: run `ui-check`.
-10. Depth by risk: migrations, auth, payments, data and dependency bumps get the full pass (`references/risk-checklist.md`); a typo fix does not.
-11. Read every review thread and comment on the PR (`gh api graphql` reviewThreads, `isResolved: false`). Judge each as bug, nit or wrong. An unresolved real finding means `fix first`.
-12. Config or integration change (team content, Slack channels and scopes, Linear states, groups): check each external dependency read-only against the real service, and say what you could not check.
+8. Infra and config: diff against a production app in the same repo and list what CI cannot prove (`jd-sm-skills:code-quality` yaml-k8s reference).
+9. Plugin checks, each only when the diff matches what the skill checks:
+   - `jd-sm-skills:tenant-scope`: a record read, updated or deleted by id, a tenant or org id taken from the request, a new endpoint or RPC.
+   - `jd-sm-skills:overfetch`: a query, endpoint or RPC that loads a list or joins relations.
+   - `jd-sm-skills:consumer-map`: an API response, route, RPC, event or schema field changed, removed or slimmed.
+   - `jd-sm-skills:request-chain`: a screen that calls the backend is added or changed.
+10. User-facing change: run `ui-check`.
+11. Depth by risk: migrations, auth, payments, data and dependency bumps get the full pass (`references/risk-checklist.md`); a typo fix does not.
+12. Read every review thread and comment on the PR (`gh api graphql` reviewThreads, `isResolved: false`). Judge each as bug, nit or wrong. An unresolved real finding means `fix first`.
+13. Config or integration change (team content, Slack channels and scopes, Linear states, groups): check each external dependency read-only against the real service, and say what you could not check.
 
 ## Output
 

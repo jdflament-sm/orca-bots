@@ -1,4 +1,4 @@
-skills: review code-quality
+skills: review
 references: react
 fixture: fixtures/react-effect-sync.diff
 verdict: fix first

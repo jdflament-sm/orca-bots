@@ -1,4 +1,4 @@
-skills: review code-quality
+skills: review
 references: typescript
 fixture: fixtures/server-flag-response-shape.diff
 verdict: fix first
