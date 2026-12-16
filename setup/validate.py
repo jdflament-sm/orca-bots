@@ -120,12 +120,15 @@ stub_replies = (
 case_count = len(list((ROOT / "evals/cases").glob("*.yaml")))
 for reply in stub_replies:
     with tempfile.TemporaryDirectory() as stub:
+        plugin = pathlib.Path(stub) / "plugin/skills/quality/code-quality"
+        plugin.mkdir(parents=True)
+        (plugin / "SKILL.md").write_text("stub")
         stub_claude = pathlib.Path(stub) / "claude"
         stub_claude.write_text("#!/bin/sh\ncat <<'EOF_REPLY'\n" + reply + "\nEOF_REPLY\n")
         stub_claude.chmod(0o755)
         run = subprocess.run(
             [str(ROOT / "evals/run.sh")],
-            capture_output=True, text=True, env={**os.environ, "PATH": stub + os.pathsep + os.environ["PATH"]},
+            capture_output=True, text=True, env={**os.environ, "CLAUDE_PLUGIN_ROOT": str(pathlib.Path(stub) / "plugin"), "PATH": stub + os.pathsep + os.environ["PATH"]},
         )
     for line in run.stdout.splitlines():
         if line.startswith("PASS"):
