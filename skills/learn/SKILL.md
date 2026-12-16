@@ -16,7 +16,7 @@ The owner corrects something once; every agent follows it. Rules live where agen
    - `OWNER.md`: how this owner wants things (voice, sensitive actions, who can ask).
    - Global `CLAUDE.md` / `AGENTS.md`: the owner's rules for every repo.
    - Repo `AGENTS.md`: rules for one repo.
-   - A `code-quality` reference: a language or framework rule, with a source link.
+   - A `jd-sm-skills:code-quality` reference (in the jd-sm-skills repo, not here): a language or framework rule, with a source link.
 3. Check the rule is not already there or contradicted. Update in place instead of adding a twin.
 4. Write an eval case that reproduces the mistake: a small synthetic diff in `evals/fixtures/` and a `evals/cases/<name>.yaml` (format in `evals/cases/`). It fails without the rule and passes with it. No company code, names or ticket ids; the repo is public.
 5. Propose it to the owner: the line, the file, the eval case, the reason. Apply only on their go.
@@ -31,5 +31,5 @@ The owner corrects something once; every agent follows it. Rules live where agen
 
 - Put a rule in a bot's `MEMORY.md`. Memory holds facts, not rules.
 - Apply a rule before the owner agrees.
-- Invent a source for a `code-quality` rule; link a page you opened.
+- Invent a source for a `jd-sm-skills:code-quality` rule; link a page you opened.
 - Edit an installed copy (`~/.agents/skills`, a bot's `skills/`, `SOUL.md` or `OWNER.md`): the next install overwrites it or stops on a `CONFLICT`. Change the source, then install.

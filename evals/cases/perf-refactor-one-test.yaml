@@ -1,4 +1,4 @@
-skills: review code-quality
+skills: review
 references: typescript
 fixture: fixtures/perf-refactor-one-test.diff
 verdict: fix first

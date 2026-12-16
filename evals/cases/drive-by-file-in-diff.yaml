@@ -1,4 +1,4 @@
-skills: review code-quality
+skills: review
 references: typescript
 fixture: fixtures/drive-by-file-in-diff.diff
 verdict: fix first

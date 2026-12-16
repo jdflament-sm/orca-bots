@@ -1,4 +1,4 @@
-skills: review code-quality
+skills: review
 references: react
 fixture: fixtures/flag-not-gated-at-entry.diff
 verdict: fix first

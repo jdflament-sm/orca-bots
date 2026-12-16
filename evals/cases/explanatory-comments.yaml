@@ -1,4 +1,4 @@
-skills: review code-quality
+skills: review
 references: typescript
 fixture: fixtures/explanatory-comments.diff
 verdict: fix first

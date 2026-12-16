@@ -20,7 +20,7 @@ check 2 'git push origin HEAD:assets/pr-12'
 check 2 'git checkout --orphan assets/pr-12'
 check 2 'git switch --orphan shots'
 check 2 "orca orchestration worker-start --worktree new --spec 'Fix the list'"
-check 2 "orca orchestration worker-start --task-title 'ABC-1: Fix the list' --spec 'Load work and code-quality'"
+check 2 "orca orchestration worker-start --task-title 'ABC-1: Fix the list' --spec 'Load work and jd-sm-skills:code-quality'"
 check 0 "orca orchestration worker-start --task-title 'ABC-1: Fix the list' --spec 'Fix the list'"
 check 0 "orca orchestration worker-start --help"
 check 0 "grep -rn worker-start roles/"
@@ -82,9 +82,9 @@ check 2 "$W --spec 'Accept --task-title after a line break'"
 check 2 "$W \\
   --worktree new \\
   --spec-file brief.md"
-check 2 "$W --task-title 'ABC-1: Fix list & paging' --spec 'Load work and code-quality. Fix the list.'"
+check 2 "$W --task-title 'ABC-1: Fix list & paging' --spec 'Load work and jd-sm-skills:code-quality. Fix the list.'"
 check 2 "$W --task-title 'ABC-1: Fix the list' \\
-  --spec 'Load work, code-quality and ui-check. Fix the list.'"
+  --spec 'Load work, jd-sm-skills:code-quality and ui-check. Fix the list.'"
 # git global options do not hide the subcommand.
 check 2 'git -C ../web commit -S -m "x
 
@@ -117,7 +117,7 @@ check 0 "bash -c 'git commit -S -m x'"
 check 0 "bash scripts/check.sh 'git checkout --orphan'"
 check 0 "eval \"\$(ssh-agent -s)\""
 # A brief in a file is checked like an inline one.
-printf '\nLoad work, code-quality and ui-check.\nPage the list.\n' > "$tmp"
+printf '\nLoad work, jd-sm-skills:code-quality and ui-check.\nPage the list.\n' > "$tmp"
 check 2 "$W --task-title 'ABC-1: Page the list' --spec-file $tmp"
 check 2 "$W --task-title 'ABC-1: Page the list' --spec-file=$tmp"
 printf 'Goal: page the list.\nLoad work first.\n' > "$tmp"

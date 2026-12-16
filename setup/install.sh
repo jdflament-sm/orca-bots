@@ -1,15 +1,21 @@
 #!/usr/bin/env bash
 # One-shot, idempotent install. Safe to re-run after `git pull`.
-#   1. installs the skills for any agent that reads ~/.agents/skills (and Claude Code via symlink)
-#   2. creates your owner profile from the template (if missing)
-#   3. installs each bot's SOUL.md + OWNER.md into the bots that exist
-#   4. copies automations/ (prompt files and prechecks) to $CONF/automations
+#   1. installs the jd-sm-skills plugin (code-quality, tenant-scope, ...) for Claude Code
+#   2. installs the skills for any agent that reads ~/.agents/skills (and Claude Code via symlink)
+#   3. creates your owner profile from the template (if missing)
+#   4. installs each bot's SOUL.md + OWNER.md into the bots that exist
+#   5. copies automations/ (prompt files and prechecks) to $CONF/automations
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONF="${ORCA_BOTS_CONFIG:-$HOME/.config/orca-bots}"
 AGENTS_SKILLS="$HOME/.agents/skills"
 CLAUDE_SKILLS="$HOME/.claude/skills"
 MARK=".orca-bots"
+
+echo "== plugin"
+claude plugin marketplace add jdflament-sm/skills || true
+claude plugin install jd-sm-skills@jd-sm-skills
+claude plugin update jd-sm-skills@jd-sm-skills || true
 
 echo "== skills"
 mkdir -p "$AGENTS_SKILLS" "$CLAUDE_SKILLS"

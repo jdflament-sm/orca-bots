@@ -21,7 +21,7 @@ Every bot reads this file first. Keep it short; it lives outside the repo (defau
 
 ## Code principles
 - Your global rules file (CLAUDE.md / AGENTS.md), with its path:
-<!-- ~/.claude/CLAUDE.md. Repo conventions decide file locations; design follows code-quality. -->
+<!-- ~/.claude/CLAUDE.md. Repo conventions decide file locations; design follows jd-sm-skills:code-quality. -->
 
 ## Who can ask
 - Who may request a review from the reviewer or a task from the coordinator (logins), and the chat channel where review requests arrive:

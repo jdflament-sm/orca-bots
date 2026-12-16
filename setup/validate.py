@@ -22,7 +22,7 @@ required = [
     "roles/coordinator/SOUL.md",
     "roles/reviewer/SOUL.md",
 ]
-skills_expected = {"review", "code-quality", "ui-check", "work", "voice", "onboard", "learn", "setup-bots"}
+skills_expected = {"review", "ui-check", "work", "voice", "onboard", "learn", "setup-bots"}
 for rel in required:
     if not (ROOT / rel).is_file():
         errors.append(f"missing: {rel}")
@@ -89,7 +89,7 @@ for case in sorted((ROOT / "evals/cases").glob("*.yaml")):
         if skill not in names and skill not in role_dirs:
             errors.append(f"{rel}: unknown skill {skill}")
     for ref in fields["references"].split():
-        if not (ROOT / f"skills/code-quality/references/{ref}.md").is_file():
+        if ref not in {"typescript", "react", "go", "yaml-k8s", "sql"}:
             errors.append(f"{rel}: unknown reference {ref}")
     fixture_path = ROOT / "evals" / fields["fixture"]
     prompt_match = re.search(r'"(Review this[^$"]*)\$\(', (ROOT / "evals/run.sh").read_text())
@@ -120,12 +120,15 @@ stub_replies = (
 case_count = len(list((ROOT / "evals/cases").glob("*.yaml")))
 for reply in stub_replies:
     with tempfile.TemporaryDirectory() as stub:
+        plugin = pathlib.Path(stub) / "plugin/skills/quality/code-quality"
+        plugin.mkdir(parents=True)
+        (plugin / "SKILL.md").write_text("stub")
         stub_claude = pathlib.Path(stub) / "claude"
         stub_claude.write_text("#!/bin/sh\ncat <<'EOF_REPLY'\n" + reply + "\nEOF_REPLY\n")
         stub_claude.chmod(0o755)
         run = subprocess.run(
             [str(ROOT / "evals/run.sh")],
-            capture_output=True, text=True, env={**os.environ, "PATH": stub + os.pathsep + os.environ["PATH"]},
+            capture_output=True, text=True, env={**os.environ, "CLAUDE_PLUGIN_ROOT": str(pathlib.Path(stub) / "plugin"), "PATH": stub + os.pathsep + os.environ["PATH"]},
         )
     for line in run.stdout.splitlines():
         if line.startswith("PASS"):
@@ -149,7 +152,7 @@ for path in ROOT.rglob("*"):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: possible secret")
             if path.name != "validate.py" and stale.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: stale project or skill name")
-            if path.relative_to(ROOT).parts[0] in {"roles", "skills", "templates", "automations"} and owner_specific.search(line):
+            if path.relative_to(ROOT).parts[0] in {"roles", "skills", "templates", "automations"} and owner_specific.search(line.replace("jd-sm-skills", "")):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: owner- or company-specific name")
             if path.name != "validate.py" and theme_words.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: theme word")
