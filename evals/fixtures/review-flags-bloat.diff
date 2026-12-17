@@ -1,0 +1,28 @@
+PR: Show the order total with a currency symbol on the receipt.
+
+diff --git a/src/receipt/format-total.ts b/src/receipt/format-total.ts
+new file mode 100644
+--- /dev/null
++++ b/src/receipt/format-total.ts
+@@ -0,0 +1,17 @@
++type FormatOptions = { symbol?: string; padStart?: number };
++
++export function formatTotal(total: number, options: FormatOptions = {}): string {
++  const symbol = options.symbol ?? "$";
++  const text = `${symbol}${total.toFixed(2)}`;
++  return text.padStart(options.padStart ?? 0);
++}
++
++export function formatTotalForReceipt(total: number): string {
++  return formatTotal(total);
++}
+diff --git a/src/receipt/render-receipt.ts b/src/receipt/render-receipt.ts
+--- a/src/receipt/render-receipt.ts
++++ b/src/receipt/render-receipt.ts
+@@ -1,5 +1,7 @@
++import { formatTotal } from "./format-total";
++
+ export function renderReceipt(total: number): string {
+-  return `Total: ${total}`;
++  return `Total: ${formatTotal(total)}`;
+ }

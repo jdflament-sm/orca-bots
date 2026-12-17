@@ -12,7 +12,7 @@ description: >-
 
 1. Fix the head: name the commit you review. A new head means a new read; re-read anything you cited (auth entry points, config) before citing it again.
 2. Read the PR description, the full diff, then the code the diff calls or sits next to. Never judge a hunk alone.
-3. Check against `jd-sm-skills:code-quality` (references for the languages in the diff). Same standard the worker used: no conflicting verdicts.
+3. Check against `jd-sm-skills:code-quality` (references for the languages in the diff). Same standard the worker used: no conflicting verdicts. Also load `ponytail:ponytail-review`: flag every line, abstraction, option or test the PR's goal does not need, give the smallest fix in each finding, and never ask for more than the ticket needs.
 4. Moved or new files: say for each whether it belongs there per the repo's structure rules (README, AGENTS.md) and whether it fits the layering: who calls it, where its state and config live. "Pure rename" is not a pass.
 5. Check the change does what the PR claims, including the unhappy path, edges (null, empty, retries, ordering), contracts (API, schema), security (input, authz, secrets), and scope: name every changed file the PR's goal does not need.
 6. Tests: would the new test fail before the fix? Block the PR (`fix first`) when a changed branch or edge case that decides the result has no test, or a rewrite has no old-vs-new equivalence test (`jd-sm-skills:code-quality` principle 13).
